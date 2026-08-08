@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes & Programs | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Specific styles for Services/Classes Page -->
+    <style>
+        .page-header {
+            padding: calc(80px + var(--space-8)) 0 var(--space-8);
+            background: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .class-card {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .class-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .class-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .class-content {
+            padding: var(--space-4);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .class-meta {
+            display: flex;
+            gap: var(--space-3);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .class-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Enquiry Section Styles */
+        .enquiry-section {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .enquiry-card {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-color);
+            padding: var(--space-6);
+            position: relative;
+        }
+
+        .enquiry-header {
+            margin-bottom: var(--space-4);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+        }
+
+        .enquiry-badge-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            justify-content: center;
+            padding: var(--space-4);
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            height: 100%;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+
+        .badge-icon {
+            color: var(--accent-color);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* These sit on .enquiry-section, whose background is var(--bg-surface) and so
+           follows the theme. They were hardcoded #fff, which vanished in light mode. */
+        .badge-title {
+            display: block;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .enquiry-card {
+                padding: var(--space-4);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link active">Classes</a></li>
+                <li><a href="trainers-membership.html#trainers" class="nav-link">Trainers</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="home2.html" class="nav-link">Home 2</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="services.html" class="nav-link active">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link">Trainers</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <div style="display:flex; gap:16px; margin-top: 16px;">
+                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
+                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Our <span class="text-accent">Classes</span></h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Push your limits with our high-intensity group sessions designed for all fitness levels.
+            </p>
+        </div>
+    </header>
+
+    <!-- Classes Grid Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Weekly Schedule</span>
+                <h2>Find Your <span class="text-accent">Discipline</span></h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    From Olympic barbell mechanics to high-cadence metabolic burn, choose your arena.
+                </p>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- Class 1 -->
+                <div class="class-card">
+                    <img src="assets/images/class-yoga.jpg" alt="Mobility and Yoga" class="class-img">
+                    <div class="class-content">
+                        <div class="class-meta">
+                            <span><i data-lucide="clock" style="width:16px;"></i> 60 Min</span>
+                            <span><i data-lucide="bar-chart" style="width:16px;"></i> All Levels</span>
+                        </div>
+                        <h3>Mobility & Yoga</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Improve flexibility, core strength, and recovery with our structured mobility flows.
+                        </p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            <span style="font-weight: 500;">Coach: Elena R.</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">Mon, Wed, Fri</span>
+                        </div>
+                        <a href="#class-enquiry" class="btn btn-outline btn-full">Enquire & Book</a>
+                    </div>
+                </div>
+
+                <!-- Class 2 -->
+                <div class="class-card">
+                    <img src="assets/images/class-hiit.jpg" alt="HIIT Burn" class="class-img">
+                    <div class="class-content">
+                        <div class="class-meta">
+                            <span><i data-lucide="clock" style="width:16px;"></i> 45 Min</span>
+                            <span><i data-lucide="bar-chart" style="width:16px;"></i> Advanced</span>
+                        </div>
+                        <h3>HIIT Burn</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            High-intensity interval training designed to burn fat and build endurance fast.
+                        </p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            <span style="font-weight: 500;">Coach: Sarah J.</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">Tue, Thu, Sat</span>
+                        </div>
+                        <a href="#class-enquiry" class="btn btn-outline btn-full">Enquire & Book</a>
+                    </div>
+                </div>
+
+                <!-- Class 3 -->
+                <div class="class-card">
+                    <img src="assets/images/class-strength.jpg" alt="Strength Conditioning" class="class-img">
+                    <div class="class-content">
+                        <div class="class-meta">
+                            <span><i data-lucide="clock" style="width:16px;"></i> 60 Min</span>
+                            <span><i data-lucide="bar-chart" style="width:16px;"></i> Intermediate</span>
+                        </div>
+                        <h3>Strength Conditioning</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Focus on compound lifts and raw power to build functional muscle mass.
+                        </p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            <span style="font-weight: 500;">Coach: Marcus V.</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">Mon, Wed, Fri</span>
+                        </div>
+                        <a href="#class-enquiry" class="btn btn-outline btn-full">Enquire & Book</a>
+                    </div>
+                </div>
+
+                <!-- Class 4 (New) -->
+                <div class="class-card">
+                    <img src="assets/images/class-olympic-lifting.jpg" alt="Olympic Weightlifting" class="class-img">
+                    <div class="class-content">
+                        <div class="class-meta">
+                            <span><i data-lucide="clock" style="width:16px;"></i> 75 Min</span>
+                            <span><i data-lucide="bar-chart" style="width:16px;"></i> Intermediate / Adv</span>
+                        </div>
+                        <h3>Olympic Lifting Arena</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Master the snatch, clean & jerk, and triple extension under IPF-certified technical coaches.
+                        </p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            <span style="font-weight: 500;">Coach: Dave K.</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">Tue, Thu, Sun</span>
+                        </div>
+                        <a href="#class-enquiry" class="btn btn-outline btn-full">Enquire & Book</a>
+                    </div>
+                </div>
+
+                <!-- Class 5 (New) -->
+                <div class="class-card">
+                    <img src="assets/images/class-combat.jpg" alt="Boxing Combat" class="class-img">
+                    <div class="class-content">
+                        <div class="class-meta">
+                            <span><i data-lucide="clock" style="width:16px;"></i> 50 Min</span>
+                            <span><i data-lucide="bar-chart" style="width:16px;"></i> All Levels</span>
+                        </div>
+                        <h3>Combat Conditioning</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Heavy bag rounds, rotational power mechanics, hand-speed drills, and intense aerobic
+                            conditioning.
+                        </p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            <span style="font-weight: 500;">Coach: Jax T.</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">Mon, Thu, Sat</span>
+                        </div>
+                        <a href="#class-enquiry" class="btn btn-outline btn-full">Enquire & Book</a>
+                    </div>
+                </div>
+
+                <!-- Class 6 (New) -->
+                <div class="class-card">
+                    <img src="assets/images/class-hybrid.jpg" alt="Iron Engine Hybrid" class="class-img">
+                    <div class="class-content">
+                        <div class="class-meta">
+                            <span><i data-lucide="clock" style="width:16px;"></i> 60 Min</span>
+                            <span><i data-lucide="bar-chart" style="width:16px;"></i> All Levels</span>
+                        </div>
+                        <h3>Iron Engine & Hybrid</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Full-body work capacity combining SkiErgs, sled pushes, kettlebells, and cardiac output
+                            pacing.
+                        </p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            <span style="font-weight: 500;">Coach: Chloe S.</span>
+                            <span style="color: var(--accent-color); font-weight: 600;">Wed, Fri, Sun</span>
+                        </div>
+                        <a href="#class-enquiry" class="btn btn-outline btn-full">Enquire & Book</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Enquiry Section -->
+    <section class="section enquiry-section" id="class-enquiry">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: stretch; gap: var(--space-6);">
+                <!-- Left: Info & Perks -->
+                <div class="enquiry-badge-list">
+                    <span class="section-subtitle">Class Consultations</span>
+                    <h2 style="font-size: 2.2rem; margin-bottom: var(--space-2);">Not Sure Which Class Fits Your <span
+                            class="text-accent">Goals?</span></h2>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--space-4); font-size: 1.05rem;">
+                        Send us a quick enquiry. Our head coaches will recommend the optimal program based on your
+                        current experience, schedule, and strength targets.
+                    </p>
+
+                    <div class="badge-item">
+                        <i data-lucide="check-circle-2" class="badge-icon"></i>
+                        <div>
+                            <strong class="badge-title">1 Free Trial Session Included</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Test drive any group class
+                                before committing to membership.</span>
+                        </div>
+                    </div>
+
+                    <div class="badge-item">
+                        <i data-lucide="check-circle-2" class="badge-icon"></i>
+                        <div>
+                            <strong class="badge-title">Form & Technique Screening</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Coaches ensure safe barbell
+                                setups and movement modifications.</span>
+                        </div>
+                    </div>
+
+                    <div class="badge-item">
+                        <i data-lucide="check-circle-2" class="badge-icon"></i>
+                        <div>
+                            <strong class="badge-title">Direct Coach Response</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Get contacted within 2 hours
+                                during active gym floor hours.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Enquiry Form -->
+                <div class="enquiry-card">
+                    <div class="enquiry-header">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 4px;">Class <span
+                                class="text-accent">Enquiry</span></h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Fill out the form below and reserve
+                            your trial pass.</p>
+                    </div>
+
+                    <form id="classEnquiryForm" onsubmit="handleClassEnquiry(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="enquiryName">Full Name *</label>
+                                <input type="text" id="enquiryName" class="form-control" placeholder="John Doe"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="enquiryPhone">Phone Number *</label>
+                                <input type="tel" id="enquiryPhone" class="form-control" placeholder="(555) 000-0000"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="enquiryEmail">Email Address *</label>
+                                <input type="email" id="enquiryEmail" class="form-control"
+                                    placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="enquiryClass">Interested Class *</label>
+                                <select id="enquiryClass" class="form-control" required
+                                    style="background-color: var(--bg-surface-alt); color: var(--text-primary);">
+                                    <option value="" disabled selected>Select a class...</option>
+                                    <option value="Mobility & Yoga">Mobility & Yoga</option>
+                                    <option value="HIIT Burn">HIIT Burn</option>
+                                    <option value="Strength Conditioning">Strength Conditioning</option>
+                                    <option value="Olympic Lifting Arena">Olympic Lifting Arena</option>
+                                    <option value="Combat Conditioning">Combat Conditioning</option>
+                                    <option value="Iron Engine & Hybrid">Iron Engine & Hybrid</option>
+                                    <option value="Not Sure / General Advice">Not Sure / General Advice</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="enquiryTime">Preferred Time of Day</label>
+                            <select id="enquiryTime" class="form-control"
+                                style="background-color: var(--bg-surface-alt); color: var(--text-primary);">
+                                <option value="Morning (6:00 AM - 10:00 AM)">Morning (6:00 AM - 10:00 AM)</option>
+                                <option value="Midday (11:00 AM - 2:00 PM)">Midday (11:00 AM - 2:00 PM)</option>
+                                <option value="Evening (4:30 PM - 8:30 PM)" selected>Evening (4:30 PM - 8:30 PM)
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="enquiryNotes">Questions or Fitness Goals (Optional)</label>
+                            <textarea id="enquiryNotes" class="form-control" rows="3"
+                                placeholder="Tell us about your fitness background or any injuries..."></textarea>
+                        </div>
+
+                        <button type="submit" id="enquirySubmitBtn" class="btn btn-primary btn-full"
+                            style="margin-top: var(--space-2);">
+                            Submit Class Enquiry
+                        </button>
+                    </form>
+
+                    <!-- Success Alert Message (Hidden initially) -->
+                    <div id="enquirySuccessMsg"
+                        style="display: none; margin-top: var(--space-4); padding: var(--space-3); background-color: rgba(0, 200, 83, 0.1); border: 1px solid var(--success); text-align: center;">
+                        <i data-lucide="check-circle"
+                            style="color: var(--success); width: 28px; height: 28px; margin: 0 auto 8px; display: block;"></i>
+                        <h4 style="color: var(--success); margin-bottom: 4px;">Enquiry Received!</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Thanks for reaching out! A coach
+                            will confirm your free pass & class schedule via phone/email shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function handleClassEnquiry(e) {
+            e.preventDefault();
+            const btn = document.getElementById('enquirySubmitBtn');
+            const successMsg = document.getElementById('enquirySuccessMsg');
+            const form = document.getElementById('classEnquiryForm');
+
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+                lucide.createIcons();
+            }, 600);
+        }
+    </script>
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

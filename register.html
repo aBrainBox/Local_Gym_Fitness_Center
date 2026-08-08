@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Shared .auth-* shell lives in style.css; only the wider card is page-specific
+           (this form carries four fields instead of two). */
+        .auth-card {
+            max-width: 520px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-toggles">
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL / LTR" title="Toggle RTL / LTR">
+            <i data-lucide="arrow-left-right"></i>
+        </button>
+        <button class="icon-btn theme-toggle" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
+            <i data-lucide="moon"></i>
+        </button>
+    </div>
+
+    <div class="auth-layout">
+        <main class="auth-card">
+            <a href="index.html" class="auth-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <div class="auth-head">
+                <h1 class="auth-title">Create an Account</h1>
+                <p class="auth-subtitle">Join the community that trains harder than yesterday.</p>
+            </div>
+
+            <form action="dashboard.html" method="GET" id="registerForm">
+                <div class="form-group">
+                    <label class="form-label" for="fullname">Full Name</label>
+                    <input id="fullname" name="fullname" type="text" class="form-control" autocomplete="name" required
+                        placeholder="James Turner">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input id="email" name="email" type="email" class="form-control" autocomplete="email" required
+                        placeholder="member@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password" class="form-control"
+                            autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+                        <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            <i data-lucide="eye" class="pw-icon pw-icon-show"></i>
+                            <i data-lucide="eye-off" class="pw-icon pw-icon-hide"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirm">Confirm Password</label>
+                    <div class="password-field">
+                        <input id="confirm" name="confirm" type="password" class="form-control"
+                            autocomplete="new-password" minlength="8" required placeholder="Re-enter your password">
+                        <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            <i data-lucide="eye" class="pw-icon pw-icon-show"></i>
+                            <i data-lucide="eye-off" class="pw-icon pw-icon-hide"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-terms">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms &amp; Conditions</a> and the
+                        <a href="#">Privacy Policy</a>.</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+
+            <div class="auth-divider">
+                <span>Or register with</span>
+            </div>
+
+            <div class="auth-socials">
+                <button type="button" class="btn btn-outline btn-full auth-social">
+                    <svg class="auth-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05"
+                            d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.07H2.18A10.98 10.98 0 0 0 1 12c0 1.78.43 3.45 1.18 4.93l3.66-2.83z" />
+                        <path fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.83C6.71 7.31 9.14 5.38 12 5.38z" />
+                    </svg>
+                    Continue with Google
+                </button>
+
+                <button type="button" class="btn btn-outline btn-full auth-social">
+                    <svg class="auth-social-icon auth-social-icon--mono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.02 2.28-1.27 3.13-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.13M14.6 4.6c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.26.68-3 1.55-.66.77-1.24 2-1.08 3.17 1.14.09 2.3-.58 3.02-1.45" />
+                    </svg>
+                    Continue with Apple
+                </button>
+            </div>
+
+            <p class="auth-foot">Already have an account? <a href="login.html">Login here</a></p>
+        </main>
+    </div>
+
+    <script>lucide.createIcons();</script>
+    <!-- Supplies the theme + RTL toggles; every handler inside is null-guarded, so the
+         nav/drawer/gallery code it also contains is inert on these pages. -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Password reveal. Swapping a CSS class rather than the icon markup keeps this
+        // independent of lucide, which has already replaced the <i> tags with <svg>.
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            const input = toggle.closest('.password-field').querySelector('.form-control');
+
+            toggle.addEventListener('click', () => {
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                toggle.classList.toggle('is-showing', show);
+                toggle.setAttribute('aria-pressed', String(show));
+                toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
+        });
+
+        // Confirm-password check, surfaced through native constraint validation so it
+        // blocks submit and reports in the same style as the other fields.
+        const password = document.getElementById('password');
+        const confirm = document.getElementById('confirm');
+
+        const checkMatch = () => {
+            confirm.setCustomValidity(
+                confirm.value && confirm.value !== password.value ? 'Passwords do not match.' : ''
+            );
+        };
+
+        password.addEventListener('input', checkMatch);
+        confirm.addEventListener('input', checkMatch);
+    </script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

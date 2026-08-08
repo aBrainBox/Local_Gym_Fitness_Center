@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 5 Rules of Progressive Overload | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .blog-header {
+            padding: calc(80px + var(--space-8)) 0 var(--space-6);
+            background: var(--bg-surface-alt);
+            text-align: center;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-3);
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: var(--space-4);
+            font-weight: 500;
+        }
+
+        .blog-meta span.category {
+            color: var(--accent-color);
+        }
+
+        .blog-content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--space-3);
+        }
+
+        .blog-featured-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-bottom: var(--space-6);
+            border: 1px solid var(--border-color);
+        }
+
+        .blog-body p {
+            font-size: 1.1rem;
+            margin-bottom: var(--space-4);
+            color: var(--text-secondary);
+        }
+
+        .blog-body h2 {
+            margin-top: var(--space-6);
+            margin-bottom: var(--space-3);
+        }
+
+        .blog-body blockquote {
+            border-left: 4px solid var(--accent-color);
+            padding: var(--space-2) var(--space-4);
+            margin: var(--space-4) 0;
+            background-color: var(--bg-surface-alt);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <!-- Reused Navbar -->
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="blog.html" class="nav-link active">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme"><i data-lucide="moon"></i></button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i
+                        data-lucide="arrow-left-right"></i></button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="home2.html" class="nav-link">Home 2</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="services.html" class="nav-link">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link">Trainers</a>
+            <a href="blog.html" class="nav-link active">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <div style="display:flex; gap:16px; margin-top: 16px;">
+                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
+                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="blog-header">
+        <div class="container blog-content-wrapper">
+            <div class="blog-meta">
+                <span class="category">Training</span>
+                <span>•</span>
+                <span>Oct 24, 2026</span>
+                <span>•</span>
+                <span>By Coach Marcus</span>
+            </div>
+            <h1 style="font-size: clamp(2rem, 4vw, 3.5rem);">The 5 Rules of Progressive Overload</h1>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="blog-content-wrapper">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop"
+                alt="Gym weights" class="blog-featured-img">
+
+            <div class="blog-body">
+                <p>If you've been going to the gym for months but haven't seen your body change or your lifts go up, you
+                    are likely missing the most fundamental principle of strength training: Progressive Overload.</p>
+
+                <p>Progressive overload simply means you must continually increase the demands on your musculoskeletal
+                    system to continually make gains in muscle size, strength, and endurance. Here are the 5 rules you
+                    must follow.</p>
+
+                <h2>1. Increase the Weight (Resistance)</h2>
+                <p>The most obvious way to overload is to add more weight to the bar. If you squatted 200lbs for 5 reps
+                    last week, try 205lbs this week. Even micro-loading (adding 1.25lb plates) forces adaptation.</p>
+
+                <blockquote>"You cannot force your body to grow by doing the same thing you did yesterday."</blockquote>
+
+                <h2>2. Increase the Volume (Reps or Sets)</h2>
+                <p>If you can't add weight, add volume. If you benched 135lbs for 3 sets of 8, try to get 3 sets of 10.
+                    Once you hit the top of your rep range, then add weight and drop the reps back down.</p>
+
+                <h2>3. Decrease the Rest Time</h2>
+                <p>Doing the same amount of work in less time increases metabolic stress. If you usually rest 90 seconds
+                    between sets, dropping it to 60 seconds with the same weight is a form of progressive overload.</p>
+
+                <hr style="border-color: var(--border-color); margin: var(--space-6) 0;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <a href="blog.html" class="btn btn-outline"><i data-lucide="arrow-left"
+                            style="margin-right: 8px;"></i> Back to Blog</a>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-outline" style="padding: 8px;"><i data-lucide="twitter"></i></button>
+                        <button class="btn btn-outline" style="padding: 8px;"><i data-lucide="facebook"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>lucide.createIcons();</script>
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

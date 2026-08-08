@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .coming-soon-layout {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop') center/cover;
+            padding: var(--space-4);
+        }
+        .countdown {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            margin: var(--space-6) 0;
+            flex-wrap: wrap;
+        }
+        .countdown-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: var(--space-3);
+            min-width: 100px;
+        }
+        .countdown-item span {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+        .countdown-item label {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-top: 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="coming-soon-layout">
+        <div style="max-width: 700px;">
+            <a href="index.html" class="nav-logo" style="justify-content: center; margin-bottom: var(--space-6);">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+            
+            <h1 style="font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: var(--space-2);">Something <span class="text-accent">Heavy</span> is Coming</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">We are building the ultimate training facility in town. Sign up to be notified when doors open and secure early-bird membership pricing.</p>
+            
+            <div class="countdown">
+                <div class="countdown-item"><span>14</span><label>Days</label></div>
+                <div class="countdown-item"><span>08</span><label>Hours</label></div>
+                <div class="countdown-item"><span>45</span><label>Minutes</label></div>
+                <div class="countdown-item"><span>30</span><label>Seconds</label></div>
+            </div>
+            
+            <form class="form-group" style="display: flex; gap: 8px; max-width: 400px; margin: 0 auto;" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                <input type="email" class="form-control" required placeholder="Enter your email" style="margin-bottom: 0;">
+                <button type="submit" class="btn btn-primary">Notify Me</button>
+            </form>
+            
+            <div style="display: flex; gap: var(--space-3); justify-content: center; margin-top: var(--space-6);">
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="instagram"></i></a>
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="facebook"></i></a>
+                <a href="#" style="color: var(--text-muted);"><i data-lucide="twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

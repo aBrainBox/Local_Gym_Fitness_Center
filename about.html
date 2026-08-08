@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-header {
+            padding: calc(80px + var(--space-8)) 0 var(--space-8);
+            background: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .story-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-6);
+        }
+
+        .story-text {
+            flex: 1;
+            text-align: center;
+        }
+
+        .story-title {
+            margin-bottom: var(--space-4);
+        }
+
+        .story-para {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-3);
+            font-size: 1.1rem;
+        }
+
+        .story-para--last {
+            margin-bottom: var(--space-4);
+        }
+
+        /* Stats */
+        .story-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            justify-content: center;
+        }
+
+        .story-stat-value {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 0;
+            /* Tabular figures stop the number jittering as digits change while counting */
+            font-variant-numeric: tabular-nums;
+            transition: var(--transition);
+        }
+
+        .story-stat-label {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .story-stat:hover .story-stat-value {
+            transform: translateY(-4px);
+        }
+
+        .story-stat:hover .story-stat-label {
+            color: var(--accent-color);
+        }
+
+        .story-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .story-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        /* Offset accent frame behind the photo */
+        .story-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent-color);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        /* Hover closes the gap between photo and frame, so the stack snaps together */
+        .story-image:hover img {
+            border-color: var(--accent-color);
+            transform: translate(-4px, -4px);
+        }
+
+        .story-image:hover::after {
+            top: 10px;
+            left: 10px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .story-image:hover img,
+            .story-stat:hover .story-stat-value {
+                transform: none;
+            }
+        }
+
+        /* Additional styles for new sections */
+        .values-grid {
+            margin-top: var(--space-6);
+        }
+
+        .value-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: var(--space-4);
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            text-align: center;
+        }
+
+        .value-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .value-icon {
+            width: 52px;
+            height: 52px;
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            margin-bottom: var(--space-2);
+            transition: var(--transition);
+            /* The card is a flex column, so text-align can't move this fixed-width box */
+            align-self: center;
+        }
+
+        .value-card:hover .value-icon {
+            background-color: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        .value-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0;
+        }
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            /* Logical, so the rail follows the badges to the right under RTL.
+               As `left` it stayed put while the flex row mirrored, leaving the
+               line stranded on the empty side. */
+            inset-inline-start: 20px;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: var(--space-4);
+            position: relative;
+        }
+
+        .timeline-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            border: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .timeline-content {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: var(--space-3) var(--space-4);
+            flex-grow: 1;
+            transition: var(--transition);
+            /* Accent edge that fills in on hover, pointing back at the year badge */
+            border-inline-start: 3px solid var(--border-color);
+        }
+
+        /* Hover is bound to the whole item, so the year badge is a target too -
+           previously only the content panel reacted. */
+        .timeline-item:hover .timeline-content {
+            border-color: var(--accent-color);
+            transform: translateX(6px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        [dir="rtl"] .timeline-item:hover .timeline-content {
+            transform: translateX(-6px);
+        }
+
+        .timeline-item:hover .timeline-badge {
+            background: var(--accent-color);
+            color: #fff;
+            transform: scale(1.12);
+        }
+
+        /* The timeline copy is English sitting inside an RTL document. With an RTL base
+           direction the bidi algorithm pushes the neutral characters to the wrong end:
+           "2018 &bull; The Underground Genesis" came out as "The Underground &bull; 2018
+           Genesis", sentence-final periods jumped to the front, and the badge read 18'
+           instead of '18. `plaintext` resolves each block's base direction from its own
+           first strong character, so English reads correctly while the layout stays
+           mirrored - and Arabic copy dropped in later would resolve RTL on its own. */
+        [dir="rtl"] .timeline-content h4,
+        [dir="rtl"] .timeline-content p,
+        [dir="rtl"] .timeline-badge {
+            unicode-bidi: plaintext;
+        }
+
+        [dir="rtl"] .timeline-content h4,
+        [dir="rtl"] .timeline-content p {
+            text-align: right;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .timeline-item:hover .timeline-content,
+            [dir="rtl"] .timeline-item:hover .timeline-content,
+            .timeline-item:hover .timeline-badge {
+                transform: none;
+            }
+        }
+
+        .cta-banner-box {
+            background: linear-gradient(135deg, rgba(255, 59, 0, 0.12), rgba(30, 30, 30, 0.95)), var(--bg-surface);
+            border: 2px solid var(--accent-color);
+            padding: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        /* flex-basis gives both buttons an equal share of the row; flex-grow makes each
+           fill the width on its own when the panel is too narrow and they wrap.
+           Either way the pair stays the same size as each other. */
+        .cta-box-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+        }
+
+        .cta-box-actions .btn {
+            flex: 1 1 160px;
+        }
+
+        @media (max-width: 768px) {
+            .story-section {
+                flex-direction: column;
+            }
+
+            .timeline-container::before {
+                inset-inline-start: 16px;
+            }
+
+            .timeline-badge {
+                width: 34px;
+                height: 34px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="services.html" class="nav-link">Classes</a></li>
+                <li><a href="trainers-membership.html#trainers" class="nav-link">Trainers</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="home2.html" class="nav-link">Home 2</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="services.html" class="nav-link">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link">Trainers</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <div style="display:flex; gap:16px; margin-top: 16px;">
+                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
+                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Our <span class="text-accent">Story</span></h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Forged in discipline, built for results. Welcome to IronCore.
+            </p>
+        </div>
+    </header>
+
+    <!-- Section 1: Story -->
+    <section class="section">
+        <div class="container story-section">
+            <div class="story-text">
+                <span class="section-subtitle">The Beginning</span>
+                <h2 class="story-title">From a Garage to an Empire</h2>
+                <p class="story-para">
+                    IronCore started in 2018 with a single power rack, a set of dumbbells, and a relentless drive to
+                    create a training environment devoid of distractions.
+                </p>
+                <p class="story-para story-para--last">
+                    We saw a fitness industry flooded with gimmicks and "soft" gyms. We wanted a place where hard work
+                    was respected, where the weights were heavy, and the community pushed each other to greatness.
+                    Today, IronCore is a 10,000 sq ft facility housing the best equipment and the most dedicated
+                    athletes in the city.
+                </p>
+                <div class="story-stats">
+                    <div class="story-stat">
+                        <h3 class="story-stat-value" data-count-to="2018" data-count-from="2000">2018</h3>
+                        <span class="story-stat-label">Founded</span>
+                    </div>
+                    <div class="story-stat">
+                        <h3 class="story-stat-value" data-count-to="500" data-suffix="+">500+</h3>
+                        <span class="story-stat-label">Active Members</span>
+                    </div>
+                </div>
+            </div>
+            <div class="story-image">
+                <img src="assets/images/about-story.jpg" alt="Gym Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Core Values & Pillars -->
+    <section class="section"
+        style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Philosophy</span>
+                <h2>What Drives <span class="text-accent">IronCore</span></h2>
+                <p style="color: var(--text-secondary); max-width: 650px; margin: 0 auto;">
+                    We operate on principles that put performance, discipline, and athlete transformation before
+                    anything else.
+                </p>
+            </div>
+
+            <div class="grid grid-4 values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3>Elite Standard</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        No corners cut. We provide competition-grade calibrated plates, IPF-spec racks, and Olympic
+                        lifting platforms.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i data-lucide="flame"></i>
+                    </div>
+                    <h3>Science-Backed</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Every class and personal routine is rooted in proven strength periodization, functional anatomy,
+                        and real metrics.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h3>Iron Community</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Check your ego at the door. Train alongside like-minded athletes who challenge, motivate, and
+                        elevate one another.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <h3>24/7 Access</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Your training schedule should never be held back. Seamless keycard entry, secured zones, and
+                        premium locker facilities anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Journey & Facility Evolution -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Evolution</span>
+                <h2>Our <span class="text-accent">Journey</span> & Milestones</h2>
+                <p style="color: var(--text-secondary); max-width: 650px; margin: 0 auto;">
+                    Tracking our relentless growth from a humble underground space to the city's premier training
+                    sanctuary.
+                </p>
+            </div>
+
+            <div class="grid grid-2" style="align-items: stretch; gap: var(--space-6);">
+                <!-- Milestones Timeline -->
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-badge">'18</div>
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent-color); margin-bottom: 4px;">2018 &bull; The Underground
+                                Genesis</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem;">Founded in an industrial
+                                warehouse with 3 power cages and a dedicated group of 30 powerlifters.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-badge">'21</div>
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent-color); margin-bottom: 4px;">2021 &bull; Facility Expansion
+                            </h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem;">Expanded to 10,000 sq ft,
+                                adding high-intensity turf tracks, cardio mezzanine, and Olympic platforms.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-badge">'24</div>
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent-color); margin-bottom: 4px;">2024 &bull; Recovery & Pro
+                                Coaching</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem;">Integrated hydrotherapy
+                                contrast baths, infrared saunas, and hired nationally-ranked master trainers.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-badge">'26</div>
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent-color); margin-bottom: 4px;">2026 &bull; #1 Regional Strength
+                                Hub</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem;">Over 500 active members, host
+                                of annual regional powerlifting meets, and expanding athlete development.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Callout & Action Box -->
+                <div class="cta-banner-box">
+                    <div>
+                        <span class="section-subtitle">Experience IronCore</span>
+                        <h3 style="font-size: 2rem; margin: var(--space-2) 0;">Ready to Forge Your Best Self?</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); font-size: 1.05rem;">
+                            Step onto the gym floor and feel the energy. Whether you are aiming for your first pull-up
+                            or preparing for a national competition, our doors are open.
+                        </p>
+                        <div
+                            style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4);">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <i data-lucide="check-circle-2" class="text-accent"></i>
+                                <span>Complimentary Fitness & Mobility Assessment</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <i data-lucide="check-circle-2" class="text-accent"></i>
+                                <span>No Long-Term Lock-in Contracts Required</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <i data-lucide="check-circle-2" class="text-accent"></i>
+                                <span>Full Access to Recovery Lounge & Saunas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-box-actions">
+                        <a href="trainers-membership.html#membership" class="btn btn-primary">Join Today</a>
+                        <a href="services.html" class="btn btn-outline">Explore Classes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

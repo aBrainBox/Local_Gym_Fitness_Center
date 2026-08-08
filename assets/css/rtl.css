@@ -1,0 +1,35 @@
+/* ==========================================================================
+   RTL OVERRIDES (Applied when [dir="rtl"])
+   ========================================================================== */
+
+/* Drawer slides from left instead of right */
+[dir="rtl"] .mobile-drawer {
+  right: auto;
+  left: -100%;
+  border-left: none;
+  border-right: 1px solid var(--border-color);
+  transition: left 0.4s ease;
+}
+
+[dir="rtl"] .mobile-drawer.active {
+  left: 0;
+  right: auto;
+}
+
+/* Margin and Padding logical fallbacks for older browsers if needed */
+/* Mostly, layout uses Flexbox/Grid which naturally handles RTL, but for explicit margins: */
+
+[dir="rtl"] .nav-logo {
+  flex-direction: row-reverse; /* if logo icon needs to be on right */
+}
+
+[dir="rtl"] .btn i, 
+[dir="rtl"] .btn svg {
+  margin-right: 0;
+  margin-left: 8px; /* Space between text and icon */
+}
+
+/* Adjustments for text alignment in specific complex components if flex/grid is not sufficient */
+[dir="rtl"] .form-label {
+  text-align: right;
+}

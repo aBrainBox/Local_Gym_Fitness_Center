@@ -1,1 +1,953 @@
-test
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronCore | Local Gym & Fitness Center</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta name="description"
+        content="Join IronCore, the premier local gym and fitness center with state-of-the-art facilities, expert trainers, and high-energy group classes.">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Specific styles for Index Page -->
+    <style>
+        .hero {
+            /* min-height, not height: the copy must never be clipped on short/landscape viewports */
+            min-height: 100vh;
+            /* Subject sits right of centre in the photo - bias the crop so `cover`
+               doesn't cut them in half as the viewport narrows. */
+            background: url('assets/images/hero-index.jpg') 62% center / cover no-repeat;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+            margin-top: -80px;
+            /* offset navbar */
+            padding: calc(80px + var(--space-4)) 0 var(--space-4);
+        }
+
+        /* Scrim as its own layer so the breakpoints can retune it without restating the
+           image URL. Kept symmetric left-to-right now that the copy is centred - a
+           side-weighted gradient would pull the eye off the centred block. */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse 70% 60% at center,
+                    rgba(18, 18, 18, 0.72) 0%,
+                    rgba(18, 18, 18, 0.35) 70%,
+                    rgba(18, 18, 18, 0) 100%),
+                linear-gradient(to bottom,
+                    rgba(18, 18, 18, 0.8) 0%,
+                    rgba(18, 18, 18, 0.5) 45%,
+                    rgba(18, 18, 18, 0.9) 100%);
+        }
+
+        /* The scrim is always dark, so the hero foreground must not follow the theme -
+           in light mode --text-primary is #121212 and the headline vanishes. */
+        .hero {
+            color: #fff;
+        }
+
+        .hero .section-subtitle {
+            color: var(--accent-color);
+        }
+
+        .hero-lead {
+            font-size: 1.2rem;
+            margin: 0 auto var(--space-4);
+            max-width: 600px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero .btn-outline {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .hero .btn-outline:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin-inline: auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: var(--space-3);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Tablet (768-1024): the crop tightens and the copy spans most of the width,
+           so trade the side-weighted scrim for a full one and ease the subject back in. */
+        @media (max-width: 1024px) {
+            .hero {
+                min-height: 88vh;
+                background-position: 66% center;
+            }
+
+            .hero::before {
+                background: linear-gradient(to bottom,
+                        rgba(18, 18, 18, 0.88) 0%,
+                        rgba(18, 18, 18, 0.72) 45%,
+                        rgba(18, 18, 18, 0.94) 100%);
+            }
+
+            .hero h1 {
+                font-size: clamp(2.5rem, 7vw, 4.25rem);
+            }
+
+            .hero-content {
+                max-width: 620px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                min-height: 100vh;
+                background-position: 60% center;
+            }
+
+            .hero::before {
+                background: linear-gradient(to bottom,
+                        rgba(18, 18, 18, 0.9) 0%,
+                        rgba(18, 18, 18, 0.8) 40%,
+                        rgba(18, 18, 18, 0.96) 100%);
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-lead {
+                font-size: 1.05rem;
+            }
+        }
+
+        /* Small phones (360px): the container leaves ~144px per button side by side,
+           which "Start Membership" cannot fit - stack them full width so both CTAs
+           are identical in size and neither label wraps. */
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--space-2);
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                font-size: 1rem;
+                padding-inline: var(--space-2);
+            }
+        }
+
+        /* Facilities Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            /* slightly larger than space-1 to let images breathe, but still tight */
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Tint deepens on hover so the caption keeps its contrast over bright photos.
+           As the last child it paints above the caption, hence the caption's z-index. */
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(18, 18, 18, 0);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::after {
+            background-color: rgba(18, 18, 18, 0.4);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1;
+            padding: var(--space-3);
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            color: #fff;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(-6px);
+        }
+
+        /* Accent rule draws out from the centre to echo the centred label */
+        .gallery-caption::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 3px;
+            margin: 8px auto 0;
+            background-color: var(--accent-color);
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover .gallery-caption::after {
+            width: 64px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .gallery-item:hover,
+            .gallery-item:hover img,
+            .gallery-item:hover .gallery-caption {
+                transform: none;
+            }
+        }
+
+        /* .grid-3-fixed (the exact 3/2/1 column behaviour) now lives in style.css,
+           shared with the stats band on home2. */
+
+        /* Centre the card contents. The icon wrapper is a block, so centring the text
+           centres the inline SVG with it - no separate rule needed. */
+        .programs-grid .card {
+            text-align: center;
+        }
+
+        /* Trainer Cards */
+        .trainers-grid .card {
+            text-align: center;
+        }
+
+        /* The global h3 clamp tops out at 2.5rem, which is wider than a trainer card at
+           these column widths - "Elena Rostova" wrapped to two lines and pushed her role
+           a line below the others. A card-appropriate size keeps every name on one line,
+           so the accent role lines land on the same baseline across the row. */
+        .trainers-grid .card h3 {
+            font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+        }
+
+        /* Membership Cards */
+        .pricing-card {
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-color);
+            position: relative;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-color);
+            color: #fff;
+            padding: 4px 16px;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin: var(--space-2) 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            margin: var(--space-4) 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Testimonials.
+           These were inline styles; moved to classes so the centring and hover states
+           can override them (inline would otherwise win on specificity). */
+        .testimonials-grid .card {
+            text-align: center;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            color: var(--accent-color);
+            margin-bottom: var(--space-2);
+            transition: var(--transition);
+        }
+
+        .testimonials-grid .card:hover .testimonial-stars {
+            transform: scale(1.08);
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: var(--space-4);
+            flex-grow: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-surface-alt);
+            overflow: hidden;
+            flex-shrink: 0;
+            /* Always 2px so the accent ring on hover doesn't resize the avatar */
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonials-grid .card:hover .testimonial-avatar {
+            border-color: var(--accent-color);
+            transform: scale(1.06);
+        }
+
+        .testimonial-name {
+            margin: 0;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .testimonials-grid .card:hover .testimonial-name {
+            color: var(--accent-color);
+        }
+
+        .testimonial-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .testimonials-grid .card:hover,
+            .testimonials-grid .card:hover .testimonial-stars,
+            .testimonials-grid .card:hover .testimonial-avatar {
+                transform: none;
+            }
+        }
+
+        /* CTA Band */
+        .cta-section {
+            background-color: var(--accent-color);
+            color: #fff;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: #fff;
+        }
+
+        .cta-lead {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto var(--space-4);
+        }
+
+        /* The band is always accent orange, so this button cannot use theme tokens.
+           It was background: var(--bg-base) with color: #fff - fine in dark mode, but
+           --bg-base is near-white in light mode, so the label disappeared. */
+        .btn-cta {
+            gap: 10px;
+            background-color: #fff;
+            color: var(--accent-color);
+            border-color: #fff;
+        }
+
+        .btn-cta:hover {
+            background-color: transparent;
+            color: #fff;
+            border-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-cta-arrow {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-cta:hover .btn-cta-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Mirror the arrow (and its travel) when the RTL toggle is on */
+        [dir="rtl"] .btn-cta-arrow {
+            transform: scaleX(-1);
+        }
+
+        [dir="rtl"] .btn-cta:hover .btn-cta-arrow {
+            transform: scaleX(-1) translateX(4px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-cta:hover {
+                transform: none;
+            }
+
+            .btn-cta:hover .btn-cta-arrow {
+                transform: none;
+            }
+
+            [dir="rtl"] .btn-cta:hover .btn-cta-arrow {
+                transform: scaleX(-1);
+            }
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Overlay for mobile nav -->
+    <div class="overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Classes</a></li>
+                <li><a href="trainers-membership.html#trainers" class="nav-link">Trainers</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="home2.html" class="nav-link">Home 2</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="services.html" class="nav-link">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link">Trainers</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <div style="display:flex; gap:16px; margin-top: 16px;">
+                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
+                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-on-scroll">
+                <span class="section-subtitle">No Excuses. Just Results.</span>
+                <h1>Forge Your <span class="text-accent">Strength</span> Here</h1>
+                <p class="hero-lead">
+                    Join the most disciplined and fully equipped gym in town. Premium equipment, elite coaching, and a
+                    community built on iron.
+                </p>
+                <div class="hero-actions">
+                    <a href="trainers-membership.html#membership" class="btn btn-primary">Start Membership</a>
+                    <a href="services.html" class="btn btn-outline">Explore Classes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-subtitle">Our Arena</span>
+                <h2>State-of-the-Art Facilities</h2>
+            </div>
+
+            <div class="gallery-grid animate-on-scroll">
+                <div class="gallery-item">
+                    <img src="assets/images/free-weights.jpg" alt="Free Weights Area">
+                    <div class="gallery-caption">Free Weights</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/cardio-deck.jpg" alt="Cardio Zone">
+                    <div class="gallery-caption">Cardio Deck</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/functional-turf.jpg" alt="Functional Training">
+                    <div class="gallery-caption">Functional Turf</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/group-studio.jpg" alt="Group Studio">
+                    <div class="gallery-caption">Group Studio</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/locker-rooms.jpg" alt="Locker Rooms">
+                    <div class="gallery-caption">Locker Rooms</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/recovery-zone.jpg" alt="Recovery Zone">
+                    <div class="gallery-caption">Recovery Zone</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Classes Section -->
+    <section class="section" style="background-color: var(--bg-surface-alt);">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-subtitle">Train Together</span>
+                <h2>Group Fitness Programs</h2>
+            </div>
+
+            <div class="grid grid-3 grid-3-fixed programs-grid animate-on-scroll">
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <img src="assets/images/hiit-burn.jpg" alt="HIIT Burn class"
+                        style="width: 100%; height: 220px; object-fit: cover;">
+                    <div style="padding: var(--space-4); display: flex; flex-direction: column; flex-grow: 1;">
+                        <div style="margin-bottom: var(--space-3); color: var(--accent-color);">
+                            <i data-lucide="flame" style="width: 40px; height: 40px;"></i>
+                        </div>
+                        <h3>HIIT Burn</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            High-intensity interval training designed to burn fat and build endurance fast.
+                        </p>
+                        <a href="services.html" class="btn btn-outline btn-full">View Schedule</a>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <img src="assets/images/strength-conditioning.jpg" alt="Strength and Conditioning class"
+                        style="width: 100%; height: 220px; object-fit: cover;">
+                    <div style="padding: var(--space-4); display: flex; flex-direction: column; flex-grow: 1;">
+                        <div style="margin-bottom: var(--space-3); color: var(--accent-color);">
+                            <i data-lucide="activity" style="width: 40px; height: 40px;"></i>
+                        </div>
+                        <h3>Strength & Conditioning</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Focus on compound lifts and raw power to build functional muscle mass.
+                        </p>
+                        <a href="services.html" class="btn btn-outline btn-full">View Schedule</a>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <img src="assets/images/spin-core.jpg" alt="Spin Core class"
+                        style="width: 100%; height: 220px; object-fit: cover;">
+                    <div style="padding: var(--space-4); display: flex; flex-direction: column; flex-grow: 1;">
+                        <div style="margin-bottom: var(--space-3); color: var(--accent-color);">
+                            <i data-lucide="bike" style="width: 40px; height: 40px;"></i>
+                        </div>
+                        <h3>Spin Core</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            An intense cardiovascular ride mixed with core-stabilizing movements.
+                        </p>
+                        <a href="services.html" class="btn btn-outline btn-full">View Schedule</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Preview Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-subtitle">The Experts</span>
+                <h2>Elite Coaching Team</h2>
+            </div>
+
+            <div class="grid grid-4 trainers-grid animate-on-scroll">
+                <div class="card" style="padding: 0; overflow: hidden; border: none; background: transparent;">
+                    <img src="assets/images/trainer-marcus.jpg" alt="Marcus Vance"
+                        style="aspect-ratio: 3/4; object-fit: cover;">
+                    <div style="padding: var(--space-3) 0;">
+                        <h3 style="margin-bottom: 4px;">Marcus Vance</h3>
+                        <span class="text-accent" style="font-weight: 500;">Head Coach - Strength</span>
+                    </div>
+                </div>
+                <div class="card" style="padding: 0; overflow: hidden; border: none; background: transparent;">
+                    <img src="assets/images/trainer-sarah.jpg" alt="Sarah Jenkins"
+                        style="aspect-ratio: 3/4; object-fit: cover;">
+                    <div style="padding: var(--space-3) 0;">
+                        <h3 style="margin-bottom: 4px;">Sarah Jenkins</h3>
+                        <span class="text-accent" style="font-weight: 500;">HIIT Specialist</span>
+                    </div>
+                </div>
+                <div class="card" style="padding: 0; overflow: hidden; border: none; background: transparent;">
+                    <img src="assets/images/trainer-david.jpg" alt="David Cole"
+                        style="aspect-ratio: 3/4; object-fit: cover;">
+                    <div style="padding: var(--space-3) 0;">
+                        <h3 style="margin-bottom: 4px;">David Cole</h3>
+                        <span class="text-accent" style="font-weight: 500;">Powerlifting</span>
+                    </div>
+                </div>
+                <div class="card" style="padding: 0; overflow: hidden; border: none; background: transparent;">
+                    <img src="assets/images/trainer-elena.jpg" alt="Elena Rostova"
+                        style="aspect-ratio: 3/4; object-fit: cover;">
+                    <div style="padding: var(--space-3) 0;">
+                        <h3 style="margin-bottom: 4px;">Elena Rostova</h3>
+                        <span class="text-accent" style="font-weight: 500;">Mobility & Yoga</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-4);" class="animate-on-scroll">
+                <a href="trainers-membership.html#trainers" class="btn btn-outline">View All Trainers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" style="background-color: var(--bg-surface-alt);">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-subtitle">Commit Today</span>
+                <h2>Membership Plans</h2>
+            </div>
+
+            <div class="grid grid-3 grid-3-fixed animate-on-scroll">
+                <!-- Basic Plan -->
+                <div class="card pricing-card">
+                    <h3>Iron Basic</h3>
+                    <div class="price">$49<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">Full access to gym floor and free weights.</p>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Free Weights Area</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Cardio Deck</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Group Classes</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Guest Pass</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
+                </div>
+
+                <!-- Popular Plan -->
+                <div class="card pricing-card popular">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Iron Pro</h3>
+                    <div class="price">$79<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">The perfect balance of training and classes.</p>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
+                        <li><i data-lucide="check" class="text-accent"></i> All Gym Facilities</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 5 Group Classes/mo</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 1 Guest Pass/mo</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Personal Training</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-primary btn-full" style="margin-top: auto;">Join Now</a>
+                </div>
+
+                <!-- Elite Plan -->
+                <div class="card pricing-card">
+                    <h3>Iron Elite</h3>
+                    <div class="price">$129<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">Unlimited everything plus premium perks.</p>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
+                        <li><i data-lucide="check" class="text-accent"></i> All Gym Facilities</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Unlimited Classes</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Unlimited Guest Passes</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 1 PT Session/mo</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-subtitle">Real Results</span>
+                <h2>What Our Members Say</h2>
+            </div>
+
+            <div class="grid grid-2 testimonials-grid animate-on-scroll">
+                <div class="card">
+                    <div class="testimonial-stars">
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                    </div>
+                    <p class="testimonial-quote">
+                        "IronCore isn't just a gym; it's a discipline. The equipment is top-tier and the trainers
+                        actually push you past your limits. Best decision I made this year."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="assets/images/testimonial-james.jpg" alt="James T.">
+                        </div>
+                        <div>
+                            <h4 class="testimonial-name">James T.</h4>
+                            <span class="testimonial-meta">Member for 2 years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="testimonial-stars">
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                        <i data-lucide="star" fill="currentColor"></i>
+                    </div>
+                    <p class="testimonial-quote">
+                        "The HIIT classes are phenomenal. The atmosphere is raw and focused—no distractions, just people
+                        putting in the work."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="assets/images/testimonial-amanda.jpg" alt="Amanda R.">
+                        </div>
+                        <div>
+                            <h4 class="testimonial-name">Amanda R.</h4>
+                            <span class="testimonial-meta">Member for 8 months</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container animate-on-scroll">
+            <h2>Ready to crush your goals?</h2>
+            <p class="cta-lead">
+                Join IronCore today and get your first week on us. Experience the difference of a true training
+                facility.
+            </p>
+            <a href="register.html" class="btn btn-cta">
+                Claim Free Trial
+                <i data-lucide="arrow-right" class="btn-cta-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

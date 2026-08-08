@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainers & Membership | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-header {
+            padding: calc(80px + var(--space-8)) 0 var(--space-8);
+            background: var(--bg-surface-alt);
+            text-align: center;
+        }
+
+        .trainer-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .trainer-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .trainer-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .trainer-card:hover .trainer-img {
+            filter: grayscale(0%);
+        }
+
+        .trainer-info {
+            padding: var(--space-3);
+        }
+
+        /* Two-word names wrap, "David Cole" doesn't - so the role and bio lines started
+           at different heights across the row. Reserve two lines and sit the name at the
+           bottom of that box, so every name ends on the same line and the accent role
+           line below it aligns across all four cards. */
+        .trainer-name {
+            min-height: 2.4em;
+            /* 2 lines at the global h3 line-height of 1.2 */
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 4px;
+        }
+
+        /* Re-use pricing cards from index */
+        .pricing-card {
+            text-align: center;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-surface);
+            padding: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-radius: var(--radius);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-color);
+            position: relative;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-color);
+            color: #fff;
+            padding: 4px 16px;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin: var(--space-2) 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            margin: var(--space-4) 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Classes</a></li>
+                <li><a href="trainers-membership.html#trainers" class="nav-link active">Trainers</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="home2.html" class="nav-link">Home 2</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="services.html" class="nav-link">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link active">Trainers</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <div style="display:flex; gap:16px; margin-top: 16px;">
+                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
+                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>The Core <span class="text-accent">Experience</span></h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Meet our elite coaching staff and choose the membership plan that fits your goals.
+            </p>
+        </div>
+    </header>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">The Experts</span>
+                <h2>Our Trainers</h2>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="trainer-card">
+                    <img src="assets/images/trainer-marcus.jpg" alt="Marcus Vance" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Marcus Vance</h3>
+                        <span class="text-accent" style="font-weight: 500;">Head Coach - Strength</span>
+                        <p style="color: var(--text-secondary); margin-top: var(--space-2); font-size: 0.9rem;">
+                            10+ years experience in competitive powerlifting and functional strength.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <img src="assets/images/trainer-sarah.jpg" alt="Sarah Jenkins" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Sarah Jenkins</h3>
+                        <span class="text-accent" style="font-weight: 500;">HIIT Specialist</span>
+                        <p style="color: var(--text-secondary); margin-top: var(--space-2); font-size: 0.9rem;">
+                            Former collegiate athlete focusing on high-intensity endurance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <img src="assets/images/trainer-david.jpg" alt="David Cole" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">David Colone</h3>
+                        <span class="text-accent" style="font-weight: 500;">Powerlifting</span>
+                        <p style="color: var(--text-secondary); margin-top: var(--space-2); font-size: 0.9rem;">
+                            Specializes in biomechanics and maximum load training.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <img src="assets/images/trainer-elena.jpg" alt="Elena Rostova" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Elena Rostova</h3>
+                        <span class="text-accent" style="font-weight: 500;">Mobility & Yoga</span>
+                        <p style="color: var(--text-secondary); margin-top: var(--space-2); font-size: 0.9rem;">
+                            Ensures athletes stay injury-free with active recovery methods.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Membership Section -->
+    <section id="membership" class="section" style="background-color: var(--bg-surface-alt);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Commit Today</span>
+                <h2>Membership Plans</h2>
+            </div>
+
+            <div class="grid grid-3 grid-3-fixed">
+                <div class="pricing-card">
+                    <h3>Iron Basic</h3>
+                    <div class="price">$49<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">Full access to gym floor and free weights.</p>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Free Weights Area</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Cardio Deck</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Group Classes</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Guest Pass</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Iron Pro</h3>
+                    <div class="price">$79<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">The perfect balance of training and classes.</p>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
+                        <li><i data-lucide="check" class="text-accent"></i> All Gym Facilities</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 5 Group Classes/mo</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 1 Guest Pass/mo</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Personal Training</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-primary btn-full" style="margin-top: auto;">Join Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Iron Elite</h3>
+                    <div class="price">$129<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">Unlimited everything plus premium perks.</p>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
+                        <li><i data-lucide="check" class="text-accent"></i> All Gym Facilities</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Unlimited Classes</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Unlimited Guest Passes</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 1 PT Session/mo</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

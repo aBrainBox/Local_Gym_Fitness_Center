@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronCore | Home Alternative</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Specific styles for Home 2 -->
+    <style>
+        /* Split Screen Hero */
+        .hero-split {
+            --nav-h: 80px;
+            display: flex;
+            min-height: 100vh;
+            /* Pulled up so the hero background sits behind the fixed navbar */
+            margin-top: calc(var(--nav-h) * -1);
+        }
+
+        .hero-text-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* Symmetric side padding, so the centred copy sits on the panel's true centre.
+               Top clears two nav heights (see the stacked rule below) - this also keeps
+               the copy clear of the navbar on short landscape desktop viewports, where
+               tall content fills the panel and centring stops protecting it. */
+            padding: calc(var(--nav-h) * 2 + var(--space-4)) var(--space-4) var(--space-8);
+            background-color: var(--bg-surface);
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-copy {
+            max-width: 600px;
+            margin-inline: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-lead {
+            font-size: 1.2rem;
+            margin-bottom: var(--space-4);
+            color: var(--text-secondary);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-text-side::after {
+            content: 'IRON';
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            transform: translateY(-50%) rotate(-90deg);
+            font-family: var(--font-heading);
+            font-size: 15rem;
+            color: rgba(255, 255, 255, 0.02);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-image-side {
+            flex: 1;
+            background: url('assets/images/hero-split.jpg') center/cover;
+            position: relative;
+        }
+
+        .hero-image-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--bg-surface) 0%, transparent 50%);
+        }
+
+        .hero-split h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: var(--space-4);
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-split {
+                flex-direction: column;
+            }
+
+            /* Stacked, the copy no longer floats in a tall centred panel - it starts at
+               the top padding edge. That edge is measured from the hero's top, which the
+               negative margin puts at -80px, so clearing the fixed navbar costs two
+               nav heights: one to cancel the pull-up, one to sit below the bar.
+               At 80px + space-4 the subtitle landed behind the navbar. */
+            .hero-text-side {
+                padding: calc(var(--nav-h) * 2 + var(--space-3)) var(--space-3) var(--space-8);
+            }
+
+            .hero-image-side {
+                min-height: 50vh;
+            }
+
+            .hero-image-side::before {
+                background: linear-gradient(to bottom, var(--bg-surface) 0%, transparent 50%);
+            }
+        }
+
+        /* Stats Band */
+        .stats-band {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            margin-bottom: 0;
+            color: #fff;
+            /* Tabular figures stop the number jittering as digits change while counting */
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* Equipment Gallery */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-4);
+            grid-auto-rows: 250px;
+        }
+
+        .equipment-tile {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .equipment-tile--tall {
+            grid-row: span 2;
+        }
+
+        .equipment-tile--wide {
+            grid-column: 1 / -1;
+            min-height: 250px;
+        }
+
+        /* The photo lives on a pseudo-element so it can scale inside the tile without
+           dragging the border with it. `inherit` picks up each tile's own background-image. */
+        .equipment-tile::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: inherit;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Accent veil, so the hover reads as brand rather than just a dim */
+        .equipment-tile::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: var(--accent-color);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .equipment-tile:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .equipment-tile:hover::before {
+            transform: scale(1.08);
+        }
+
+        .equipment-tile:hover::after {
+            opacity: 0.18;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .equipment-tile:hover,
+            .equipment-tile:hover::before {
+                transform: none;
+            }
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-align: center;
+            padding: var(--space-8) var(--space-4);
+        }
+
+        /* Diagonal hatch - a flat fill this large reads as an unfinished block */
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image: repeating-linear-gradient(-45deg,
+                    rgba(255, 255, 255, 0.07) 0 2px,
+                    transparent 2px 14px);
+        }
+
+        /* Oversized ghost wordmark, echoing the sideways "IRON" on the hero panel */
+        .cta-banner::after {
+            content: 'IRONCORE';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            font-family: var(--font-heading);
+            font-size: clamp(6rem, 18vw, 15rem);
+            line-height: 1;
+            letter-spacing: 6px;
+            white-space: nowrap;
+            color: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .cta-banner-eyebrow {
+            display: inline-block;
+            margin-bottom: var(--space-3);
+            padding: 6px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .cta-banner-title {
+            color: #fff;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.05;
+            margin-bottom: var(--space-3);
+            text-transform: uppercase;
+        }
+
+        .cta-banner-lead {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto var(--space-4);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-banner-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            justify-content: center;
+        }
+
+        /* Fixed colours, not theme tokens: the band is always accent orange, so
+           var(--bg-surface) would have made this a dark button in dark mode. */
+        .btn-cta-solid,
+        .btn-cta-ghost {
+            font-size: 1.15rem;
+            padding: 15px 40px;
+        }
+
+        .btn-cta-solid {
+            background-color: #fff;
+            color: var(--accent-color);
+            border-color: #fff;
+        }
+
+        .btn-cta-solid:hover {
+            background-color: transparent;
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .btn-cta-ghost {
+            background-color: transparent;
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-cta-ghost:hover {
+            background-color: #fff;
+            color: var(--accent-color);
+            border-color: #fff;
+        }
+
+        .btn-cta-solid:hover,
+        .btn-cta-ghost:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 480px) {
+            .cta-banner-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--space-2);
+            }
+
+            .cta-banner-actions .btn {
+                width: 100%;
+                padding-inline: var(--space-2);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .btn-cta-solid:hover,
+            .btn-cta-ghost:hover {
+                transform: none;
+            }
+        }
+
+        /* Quick Join CTA */
+        .join-copy {
+            text-align: center;
+        }
+
+        .join-lead {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-4);
+        }
+
+        /* Centre the list as a single block, but keep the rows left-aligned inside it.
+           Centring the rows themselves would rag the check icons in and out with each
+           line's length; this way they stack in one straight column. */
+        .join-perks {
+            width: fit-content;
+            margin: 0 auto var(--space-4);
+            padding: 0;
+            text-align: left;
+        }
+
+        .join-perks li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .join-perks li+li {
+            margin-top: 12px;
+        }
+
+        .join-perks li svg,
+        .join-perks li i {
+            flex-shrink: 0;
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Overlay for mobile nav -->
+    <div class="overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link active">Home 2</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Classes</a></li>
+                <li><a href="trainers-membership.html#trainers" class="nav-link">Trainers</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="home2.html" class="nav-link active">Home 2</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="services.html" class="nav-link">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link">Trainers</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+    </div>
+
+    <!-- Hero Section Split -->
+    <section class="hero-split">
+        <div class="hero-text-side">
+            <div class="hero-copy animate-on-scroll">
+                <span class="section-subtitle">Define Your Limits</span>
+                <h1>Rise. Grind. <span class="text-accent">Conquer.</span></h1>
+                <p class="hero-lead">
+                    Step into an environment built for performance. Elite trainers, premium equipment, and a community
+                    of driven individuals.
+                </p>
+                <div class="hero-actions">
+                    <a href="trainers-membership.html#membership" class="btn btn-primary">Join the Core</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image-side"></div>
+    </section>
+
+    <!-- Brief About Banner -->
+    <section id="about" class="section"
+        style="background-color: var(--accent-color); color: #fff; padding: var(--space-6) 0;">
+        <div class="container">
+            <div class="grid grid-3 grid-3-fixed stats-band animate-on-scroll">
+                <div>
+                    <h3 class="stat-number" data-count-to="10" data-suffix="k+">10k+</h3>
+                    <p class="stat-label">Sq. Ft. Facility</p>
+                </div>
+                <div>
+                    <h3 class="stat-number" data-count-to="15" data-suffix="+">15+</h3>
+                    <p class="stat-label">Expert Coaches</p>
+                </div>
+                <div>
+                    <h3 class="stat-number" data-count-to="24" data-suffix="/7">24/7</h3>
+                    <p class="stat-label">Member Access</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Programs -->
+    <section class="section">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4);">
+                <div>
+                    <span class="section-subtitle">Our Focus</span>
+                    <h2>Specialized <span class="text-accent">Training</span></h2>
+                </div>
+                <a href="services.html" class="btn btn-outline">View All Classes</a>
+            </div>
+
+            <div class="grid grid-3 grid-3-fixed animate-on-scroll">
+                <!-- Program 1 -->
+                <div class="card"
+                    style="background: url('assets/images/program-powerlifting.jpg') center/cover; position: relative; min-height: 400px; justify-content: flex-end; padding: var(--space-4); overflow: hidden; border: none;">
+                    <div
+                        style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.1) 100%);">
+                    </div>
+                    <div style="position: relative; z-index: 1;">
+                        <h3 style="color: #fff; margin-bottom: var(--space-2);">Powerlifting</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 0;">Master the big three lifts with our
+                            expert coaches in a dedicated strength zone.</p>
+                    </div>
+                </div>
+                <!-- Program 2 -->
+                <div class="card"
+                    style="background: url('assets/images/program-hiit.jpg') center/cover; position: relative; min-height: 400px; justify-content: flex-end; padding: var(--space-4); overflow: hidden; border: none;">
+                    <div
+                        style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.1) 100%);">
+                    </div>
+                    <div style="position: relative; z-index: 1;">
+                        <h3 style="color: #fff; margin-bottom: var(--space-2);">HIIT Conditioning</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 0;">Push your cardiovascular limits and
+                            torch fat with high-intensity interval training.</p>
+                    </div>
+                </div>
+                <!-- Program 3 -->
+                <div class="card"
+                    style="background: url('assets/images/program-olympic-lifting.jpg') center/cover; position: relative; min-height: 400px; justify-content: flex-end; padding: var(--space-4); overflow: hidden; border: none;">
+                    <div
+                        style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.1) 100%);">
+                    </div>
+                    <div style="position: relative; z-index: 1;">
+                        <h3 style="color: #fff; margin-bottom: var(--space-2);">Olympic Weightlifting</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 0;">Refine technique and build explosive
+                            power on professional-grade platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Facility Tour -->
+    <section class="section animate-on-scroll" style="padding: 0;">
+        <div class="facility-tour-hero"
+            style="position: relative; height: 60vh; min-height: 400px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+
+            <video class="tour-bg-video" autoplay muted loop playsinline poster="assets/images/facility-tour-poster.jpg"
+                style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+                <source src="assets/videos/facility-tour.mp4" type="video/mp4">
+            </video>
+
+            <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.6);"></div>
+
+            <div style="position: relative; z-index: 1; text-align: center; color: #fff;">
+                <button class="icon-btn tour-play-btn"
+                    style="background: var(--accent-color); color: #fff; width: 80px; height: 80px; border-radius: 50%; font-size: 2rem; margin-bottom: var(--space-4); box-shadow: 0 0 0 10px rgba(255, 62, 0, 0.2); transition: all 0.3s ease;"
+                    onmouseover="this.style.boxShadow='0 0 0 15px rgba(255, 62, 0, 0.4)'"
+                    onmouseout="this.style.boxShadow='0 0 0 10px rgba(255, 62, 0, 0.2)'"
+                    aria-label="Play full tour video">
+                    <i data-lucide="play" style="width: 36px; height: 36px; margin-left: 6px;"></i>
+                </button>
+                <h2 style="color: #fff;">Take a Virtual Tour</h2>
+                <p style="font-size: 1.2rem; max-width: 500px; margin: 0 auto; color: rgba(255,255,255,0.8);">Experience
+                    our state-of-the-art facility from the comfort of your screen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="tourVideoModal"
+        style="display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; padding: var(--space-4);">
+        <button class="video-modal-close" aria-label="Close video"
+            style="position: absolute; top: var(--space-4); right: var(--space-4); background: none; border: none; color: #fff; cursor: pointer;">
+            <i data-lucide="x" style="width: 32px; height: 32px;"></i>
+        </button>
+        <video class="video-modal-player" controls style="width: 100%; max-width: 900px; max-height: 80vh;">
+            <source src="assets/videos/facility-tour.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Facility Gallery -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: var(--space-6);">
+                <span class="section-subtitle">The Forge</span>
+                <h2>Premium <span class="text-accent">Equipment</span></h2>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    We don't do gimmicks. We provide competition-grade equipment for those who are serious about their
+                    training.
+                </p>
+            </div>
+
+            <div class="equipment-grid animate-on-scroll">
+                <div class="equipment-tile" style="background-image: url('assets/images/equipment-1.jpg');"
+                    role="img" aria-label="Loaded barbells on the free weights floor"></div>
+                <div class="equipment-tile equipment-tile--tall"
+                    style="background-image: url('assets/images/equipment-2.jpg');" role="img"
+                    aria-label="Competition squat rack"></div>
+                <div class="equipment-tile" style="background-image: url('assets/images/equipment-3.jpg');"
+                    role="img" aria-label="Kettlebell rack"></div>
+                <div class="equipment-tile equipment-tile--wide"
+                    style="background-image: url('assets/images/equipment-4.jpg');" role="img"
+                    aria-label="The main training floor"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-banner animate-on-scroll">
+        <div class="container">
+            <span class="cta-banner-eyebrow">No More Excuses</span>
+            <h2 class="cta-banner-title">Stop Waiting. <br>Start Lifting.</h2>
+            <p class="cta-banner-lead">
+                Join a community that pushes you to be better every single day.
+            </p>
+            <div class="cta-banner-actions">
+                <a href="trainers-membership.html#membership" class="btn btn-cta-solid">Become a Member</a>
+                <a href="contact.html" class="btn btn-cta-ghost">Book a Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Join CTA -->
+    <section class="section" style="background-color: var(--bg-surface-alt);">
+        <div class="container animate-on-scroll">
+            <div class="grid grid-2" style="align-items: center; gap: var(--space-8);">
+                <div class="join-copy">
+                    <h2>Ready to <span class="text-accent">Commit?</span></h2>
+                    <p class="join-lead">
+                        Sign up today and get your first week completely free. No long-term contracts, just raw results.
+                    </p>
+                    <ul class="join-perks">
+                        <li><i data-lucide="check-circle" class="text-accent"></i> Free orientation session</li>
+                        <li><i data-lucide="check-circle" class="text-accent"></i> Access to all basic classes</li>
+                        <li><i data-lucide="check-circle" class="text-accent"></i> 1-on-1 goal assessment</li>
+                    </ul>
+                </div>
+                <div class="card"
+                    style="padding: var(--space-6); background-color: var(--bg-surface); border-top: 4px solid var(--accent-color);">
+                    <h3 style="margin-bottom: var(--space-4);">Claim Your Free Week</h3>
+                    <form action="dashboard.html" method="GET">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number (Optional)</label>
+                            <input type="tel" class="form-control" placeholder="(555) 123-4567">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"
+                            style="margin-top: var(--space-2); padding: var(--space-3);">Start Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

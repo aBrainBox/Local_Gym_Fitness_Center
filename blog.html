@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-header {
+            padding: calc(80px + var(--space-8)) 0 var(--space-8);
+            background: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .blog-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .blog-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: var(--space-4);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: var(--space-3);
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-2);
+            font-weight: 500;
+        }
+
+        /* Read More */
+        .blog-readmore {
+            /* .blog-content is a flex column, so without this the link stretches
+               the full card width and its underline would too */
+            align-self: flex-start;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Accent underline wipes out from the leading edge */
+        .blog-readmore::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            inset-inline-start: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blog-readmore-arrow {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hovering the link OR anywhere on the card drives the same state, so the whole
+           card reads as one target rather than only the last line being live. */
+        .blog-readmore:hover,
+        .blog-card:hover .blog-readmore {
+            color: var(--accent-color);
+        }
+
+        .blog-readmore:hover::after,
+        .blog-card:hover .blog-readmore::after {
+            width: 100%;
+        }
+
+        .blog-readmore:hover .blog-readmore-arrow,
+        .blog-card:hover .blog-readmore-arrow {
+            transform: translateX(4px);
+        }
+
+        .blog-readmore:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        /* Mirror the arrow and its travel when the RTL toggle is on */
+        [dir="rtl"] .blog-readmore-arrow {
+            transform: scaleX(-1);
+        }
+
+        [dir="rtl"] .blog-readmore:hover .blog-readmore-arrow,
+        [dir="rtl"] .blog-card:hover .blog-readmore-arrow {
+            transform: scaleX(-1) translateX(4px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .blog-readmore:hover .blog-readmore-arrow,
+            .blog-card:hover .blog-readmore-arrow {
+                transform: none;
+            }
+
+            [dir="rtl"] .blog-readmore:hover .blog-readmore-arrow,
+            [dir="rtl"] .blog-card:hover .blog-readmore-arrow {
+                transform: scaleX(-1);
+            }
+        }
+
+        .filter-tags {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+        }
+
+        .filter-tag {
+            padding: 6px 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-tag.active,
+        .filter-tag:hover {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+            background-color: var(--bg-surface-alt);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i data-lucide="dumbbell" class="text-accent"></i>
+                <span><span class="text-accent">IRON</span>CORE</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="home2.html" class="nav-link">Home 2</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Classes</a></li>
+                <li><a href="trainers-membership.html#trainers" class="nav-link">Trainers</a></li>
+                <li><a href="blog.html" class="nav-link active">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <button class="hamburger" aria-label="Open Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <button class="drawer-close" aria-label="Close Menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="drawer-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="home2.html" class="nav-link">Home 2</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="services.html" class="nav-link">Classes</a>
+            <a href="trainers-membership.html#trainers" class="nav-link">Trainers</a>
+            <a href="blog.html" class="nav-link active">Blog</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <div style="display:flex; gap:16px; margin-top: 16px;">
+                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
+                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>IronCore <span class="text-accent">Journal</span></h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Training science, nutrition strategies, athlete spotlights, and gym news.
+            </p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <!-- Category Filter Tags -->
+            <div class="filter-tags">
+                <button class="filter-tag active">All Articles</button>
+                <button class="filter-tag">Training</button>
+                <button class="filter-tag">Nutrition</button>
+                <button class="filter-tag">Recovery</button>
+                <button class="filter-tag">Technique</button>
+                <button class="filter-tag">Mindset</button>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- Post 1 -->
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop"
+                        alt="Gym" class="blog-img">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>Training</span>
+                            <span style="color: var(--text-muted);">&bull; Oct 24, 2026</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-2);"><a href="blog-single.html">The 5 Rules of Progressive
+                                Overload</a></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Stop guessing in the gym. Learn how to systematically add weight to the bar to guarantee
+                            continuous muscle growth.
+                        </p>
+                        <a href="blog-single.html" class="blog-readmore">Read More <i data-lucide="arrow-right" class="blog-readmore-arrow"></i></a>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=2053&auto=format&fit=crop"
+                        alt="Nutrition" class="blog-img">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>Nutrition</span>
+                            <span style="color: var(--text-muted);">&bull; Oct 18, 2026</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-2);"><a href="blog-single.html">Fueling for High Intensity
+                                Intervals</a></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            What you eat before and after a HIIT class can make or break your recovery. Here is the
+                            ultimate meal timing guide.
+                        </p>
+                        <a href="blog-single.html" class="blog-readmore">Read More <i data-lucide="arrow-right" class="blog-readmore-arrow"></i></a>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069&auto=format&fit=crop"
+                        alt="Community" class="blog-img">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>Community</span>
+                            <span style="color: var(--text-muted);">&bull; Oct 10, 2026</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-2);"><a href="blog-single.html">Member Spotlight: Sarah's
+                                Journey</a></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            From struggling with the empty bar to a 200lb deadlift in one year. Read Sarah's inspiring
+                            transformation story.
+                        </p>
+                        <a href="blog-single.html" class="blog-readmore">Read More <i data-lucide="arrow-right" class="blog-readmore-arrow"></i></a>
+                    </div>
+                </article>
+
+                <!-- Post 4 (New) -->
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop"
+                        alt="Recovery Cold Sauna" class="blog-img">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>Recovery</span>
+                            <span style="color: var(--text-muted);">&bull; Oct 04, 2026</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-2);"><a href="blog-single.html">Cold Plunge vs. Sauna: The
+                                Science of Muscle Recovery</a></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Explore the physiological mechanisms behind contrast hydrotherapy, inflammation reduction,
+                            and accelerated CNS restoration.
+                        </p>
+                        <a href="blog-single.html" class="blog-readmore">Read More <i data-lucide="arrow-right" class="blog-readmore-arrow"></i></a>
+                    </div>
+                </article>
+
+                <!-- Post 5 (New) -->
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop"
+                        alt="Squat Technique" class="blog-img">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>Technique</span>
+                            <span style="color: var(--text-muted);">&bull; Sep 28, 2026</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-2);"><a href="blog-single.html">Fixing Your Squat Depth:
+                                Mobility Drills That Work</a></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Struggling to hit parallel without hip pinching or heel elevation? Master these 4 ankle
+                            dorsiflexion and hip rotation drills.
+                        </p>
+                        <a href="blog-single.html" class="blog-readmore">Read More <i data-lucide="arrow-right" class="blog-readmore-arrow"></i></a>
+                    </div>
+                </article>
+
+                <!-- Post 6 (New) -->
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop"
+                        alt="Discipline Mindset" class="blog-img">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>Mindset</span>
+                            <span style="color: var(--text-muted);">&bull; Sep 19, 2026</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-2);"><a href="blog-single.html">Building Iron Discipline:
+                                When Motivation Fades</a></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4); flex-grow: 1;">
+                            Motivation gets you started; ironclad identity and non-negotiable rituals keep you executing
+                            when conditions are not ideal.
+                        </p>
+                        <a href="blog-single.html" class="blog-readmore">Read More <i data-lucide="arrow-right" class="blog-readmore-arrow"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-6);">
+                <button class="btn btn-outline" id="loadMoreBtn"
+                    onclick="this.textContent = 'All Posts Loaded'; this.disabled = true;">Load More Posts</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-4">
+                <div>
+                    <a href="index.html" class="nav-logo" style="margin-bottom: var(--space-3);">
+                        <i data-lucide="dumbbell" class="text-accent"></i>
+                        <span><span class="text-accent">IRON</span>CORE</span>
+                    </a>
+                    <p class="footer-tagline">
+                        The premier local gym for those serious about results.
+                    </p>
+                    <!-- Brand marks are inlined rather than pulled from the icon CDN so they
+                         always render and survive icon-set version changes. -->
+                    <ul class="footer-social">
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on Facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on X" title="X">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.51h2.039L6.486 3.239H4.298l13.312 17.424Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link" aria-label="IronCore on YouTube" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                    </path>
+                                    <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"></path>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Classes</a></li>
+                        <li><a href="trainers-membership.html#trainers">Trainers</a></li>
+                        <li><a href="trainers-membership.html#membership">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="map-pin" class="text-accent"></i> 123 Iron Avenue, Fitness City</li>
+                        <li><i data-lucide="phone" class="text-accent"></i> (555) 123-4567</li>
+                        <li><i data-lucide="mail" class="text-accent"></i> info@ironcore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IronCore Fitness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+    <script src="assets/js/main.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>

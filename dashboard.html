@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard | IronCore</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+            /* offset navbar */
+            position: relative;
+        }
+
+        .dashboard-sidebar {
+            width: 260px;
+            background-color: var(--bg-surface);
+            border-right: 1px solid var(--border-color);
+            padding: var(--space-4) 0;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 var(--space-3);
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-block: 12px;
+            padding-inline: 13px 16px;
+            color: var(--text-secondary);
+            border-radius: var(--radius);
+            border-inline-start: 3px solid transparent;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background-color: var(--bg-surface-alt);
+            color: var(--accent-color);
+            border-inline-start-color: var(--accent-color);
+        }
+
+        .sidebar-link:hover {
+            transform: translateX(4px);
+        }
+
+        [dir="rtl"] .sidebar-link:hover {
+            transform: translateX(-4px);
+        }
+
+        .sidebar-link i,
+        .sidebar-link svg {
+            transition: var(--transition);
+        }
+
+        .sidebar-link:hover i,
+        .sidebar-link:hover svg {
+            transform: scale(1.15);
+        }
+
+        .sidebar-link:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: -2px;
+        }
+
+        /* Logout sits apart from the nav tabs: warn on hover instead of accent */
+        .sidebar-logout-link:hover {
+            background-color: var(--bg-surface-alt);
+            color: var(--error) !important;
+            border-inline-start-color: var(--error);
+        }
+
+        .sidebar-logout-link:hover i,
+        .sidebar-logout-link:hover svg {
+            color: var(--error) !important;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            padding: var(--space-4);
+            background-color: var(--bg-base);
+            overflow-y: auto;
+            min-width: 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .dashboard-tab-content {
+            display: none;
+        }
+
+        .dashboard-tab-content.active {
+            display: block;
+        }
+
+        /* Overview: Welcome Banner */
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-inline-start: 4px solid var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .welcome-banner:hover {
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .welcome-banner-text {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .welcome-banner-date {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+
+        .welcome-banner h3 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+        }
+
+        .welcome-banner p {
+            margin: 0;
+            max-width: 60ch;
+            color: var(--text-secondary);
+        }
+
+        .welcome-banner-actions {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Decorative only - sits behind the content and ignores the pointer */
+        .welcome-banner-watermark {
+            position: absolute;
+            inset-block-start: 50%;
+            inset-inline-end: -20px;
+            transform: translateY(-50%) rotate(-15deg);
+            width: 180px;
+            height: 180px;
+            color: var(--accent-color);
+            opacity: 0.06;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .welcome-banner:hover .welcome-banner-watermark {
+            opacity: 0.12;
+            transform: translateY(-50%) rotate(-8deg) scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .welcome-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-banner h3 {
+                font-size: 1.4rem;
+            }
+
+            .welcome-banner-actions {
+                width: 100%;
+            }
+
+            .welcome-banner-actions .btn {
+                flex: 1;
+            }
+
+            .welcome-banner-watermark {
+                width: 130px;
+                height: 130px;
+            }
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--bg-surface-alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover .stat-icon {
+            background-color: var(--accent-color);
+            color: #fff;
+            transform: scale(1.08);
+        }
+
+        .stat-card:hover .stat-info h4 {
+            color: var(--text-primary);
+        }
+
+        .stat-info h4 {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .stat-info p {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .table-container:hover {
+            border-color: var(--accent-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-surface-alt);
+            font-weight: 500;
+        }
+
+        /* Row highlight for Recent Activity / Attendance / Workout Plan tables */
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-surface-alt);
+        }
+
+        tbody tr td:first-child {
+            box-shadow: inset 3px 0 0 transparent;
+            transition: var(--transition);
+        }
+
+        [dir="rtl"] tbody tr td:first-child {
+            box-shadow: inset -3px 0 0 transparent;
+        }
+
+        tbody tr:hover td:first-child {
+            box-shadow: inset 3px 0 0 var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        [dir="rtl"] tbody tr:hover td:first-child {
+            box-shadow: inset -3px 0 0 var(--accent-color);
+        }
+
+        /* Book a Class: titles wrap to different line counts, so pin every CTA to the
+           bottom of its (grid-stretched, equal-height) card to keep them on one baseline. */
+        #book-class .card .btn {
+            margin-top: auto;
+        }
+
+        /* Book a Class: lift the class card's CTA with the card itself */
+        .card:hover .btn-book-class {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        /* The "Full" class is not bookable - keep it inert on hover */
+        .btn:disabled,
+        .card:hover .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-color);
+            transform: none;
+        }
+
+        /* Workout Plan: coach badge */
+        .plan-badge {
+            padding: 4px 12px;
+            background: var(--bg-surface-alt);
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .plan-badge:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Profile Settings: inputs respond before focus */
+        .form-control:hover:not(:focus) {
+            border-color: var(--text-secondary);
+            background-color: var(--bg-surface);
+        }
+
+        .form-group:hover .form-label {
+            color: var(--accent-color);
+        }
+
+        .form-label {
+            transition: var(--transition);
+        }
+
+        /* Top bar icons.
+           .icon-btn in style.css declares `transition: color var(--transition)`, which expands to
+           an invalid value and animates nothing - restate a valid one here. */
+        .dashboard-topbar-actions .icon-btn,
+        .dashboard-sidebar-toggle,
+        #sidebarCloseBtn {
+            transition: var(--transition);
+        }
+
+        .dashboard-topbar-actions .icon-btn:hover,
+        .dashboard-sidebar-toggle:hover,
+        #sidebarCloseBtn:hover {
+            transform: scale(1.12);
+            color: var(--accent-color);
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .sidebar-link:hover,
+            [dir="rtl"] .sidebar-link:hover,
+            .sidebar-link:hover i,
+            .sidebar-link:hover svg,
+            .stat-card:hover,
+            .stat-card:hover .stat-icon,
+            .dashboard-topbar-actions .icon-btn:hover,
+            .dashboard-sidebar-toggle:hover,
+            #sidebarCloseBtn:hover,
+            .card:hover {
+                transform: none;
+            }
+
+            /* Keep the watermark's centering transform, just drop the motion */
+            .welcome-banner:hover .welcome-banner-watermark {
+                transform: translateY(-50%) rotate(-15deg);
+            }
+        }
+
+        /* Hamburger Button (hidden on desktop > 1024px) */
+        .dashboard-sidebar-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 6px;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--transition);
+        }
+
+        .dashboard-sidebar-toggle:hover {
+            color: var(--accent-color);
+        }
+
+        .sidebar-toggle-icon {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        /* Sidebar Header for Mobile/Tablet */
+        .sidebar-header-mobile {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 var(--space-3) var(--space-3);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: var(--space-2);
+        }
+
+        /* Sidebar Backdrop Overlay */
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-backdrop.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Responsive Breakpoint: 1024px and below */
+        @media (max-width: 1024px) {
+            .dashboard-sidebar-toggle {
+                display: inline-flex;
+            }
+
+            .sidebar-header-mobile {
+                display: flex;
+            }
+
+            .dashboard-sidebar {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                height: calc(100vh - 80px);
+                z-index: 999;
+                transform: translateX(-100%);
+                box-shadow: 10px 0 25px rgba(0, 0, 0, 0.6);
+            }
+
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+
+            .dashboard-main {
+                width: 100%;
+                padding: var(--space-3);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stat-info p {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Mobile & 360px View Size Optimization */
+        @media (max-width: 480px) {
+            .navbar {
+                height: 56px;
+            }
+
+            .dashboard-layout {
+                padding-top: 56px;
+            }
+
+            .dashboard-sidebar {
+                top: 56px;
+                height: calc(100vh - 56px);
+                width: 240px;
+            }
+
+            .sidebar-backdrop {
+                top: 56px;
+            }
+
+            .nav-logo {
+                font-size: 1.15rem !important;
+                gap: 5px !important;
+                letter-spacing: 0.5px;
+            }
+
+            .nav-logo i,
+            .nav-logo svg {
+                width: 16px !important;
+                height: 16px !important;
+            }
+
+            .dashboard-sidebar-toggle {
+                padding: 4px;
+            }
+
+            .sidebar-toggle-icon,
+            .dashboard-sidebar-toggle i,
+            .dashboard-sidebar-toggle svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+
+            .dashboard-topbar-actions {
+                gap: 4px !important;
+            }
+
+            .dashboard-topbar-actions .icon-btn {
+                padding: 4px !important;
+            }
+
+            .dashboard-topbar-actions .icon-btn i,
+            .dashboard-topbar-actions .icon-btn svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container" style="max-width: 100%; padding: 0 var(--space-3);">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <!-- Hamburger Button for 1024px and below -->
+                <button class="dashboard-sidebar-toggle" id="sidebarToggleBtn" aria-label="Toggle Sidebar Menu">
+                    <i data-lucide="menu" class="sidebar-toggle-icon"></i>
+                </button>
+
+                <a href="index.html" class="nav-logo">
+                    <i data-lucide="dumbbell" class="text-accent"></i>
+                    <span><span class="text-accent">IRON</span>CORE</span>
+                </a>
+            </div>
+
+            <!-- Top Bar Actions (Visible in ALL views): RTL Toggle, Theme Toggle, Profile Icon -->
+            <div class="dashboard-topbar-actions" style="display: flex; align-items: center; gap: 8px;">
+                <button class="icon-btn rtl-toggle" aria-label="Toggle RTL / LTR" title="Toggle RTL / LTR">
+                    <i data-lucide="arrow-left-right" style="width: 20px; height: 20px;"></i>
+                </button>
+                <button class="icon-btn theme-toggle" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
+                    <i data-lucide="moon" style="width: 20px; height: 20px;"></i>
+                </button>
+                <a href="#settings" class="icon-btn dashboard-tab-link profile-topbar-btn" aria-label="Profile Settings"
+                    title="Profile Settings">
+                    <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+            <div class="sidebar-header-mobile">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="layout-dashboard" class="text-accent" style="width: 20px; height: 20px;"></i>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.1rem; text-transform: uppercase; font-weight: 700;">Navigation</span>
+                </div>
+                <button class="icon-btn" id="sidebarCloseBtn" aria-label="Close Sidebar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#overview" class="sidebar-link dashboard-tab-link active">
+                    <i data-lucide="layout-dashboard" style="width:18px;"></i> Overview
+                </a>
+                <a href="#book-class" class="sidebar-link dashboard-tab-link">
+                    <i data-lucide="calendar" style="width:18px;"></i> Book a Class
+                </a>
+                <a href="#attendance" class="sidebar-link dashboard-tab-link">
+                    <i data-lucide="check-circle" style="width:18px;"></i> Attendance
+                </a>
+                <a href="#membership" class="sidebar-link dashboard-tab-link">
+                    <i data-lucide="credit-card" style="width:18px;"></i> Membership
+                </a>
+                <a href="#workout-plan" class="sidebar-link dashboard-tab-link">
+                    <i data-lucide="clipboard-list" style="width:18px;"></i> Workout Plan
+                </a>
+                <a href="#settings" class="sidebar-link dashboard-tab-link">
+                    <i data-lucide="settings" style="width:18px;"></i> Profile Settings
+                </a>
+            </nav>
+
+            <!-- Bottom Section: Logout -->
+            <div class="sidebar-bottom"
+                style="margin-top: auto; padding: var(--space-3); border-top: 1px solid var(--border-color);">
+                <a href="index.html" class="sidebar-link sidebar-logout-link" title="Logout & Return to Home">
+                    <i data-lucide="log-out" style="width: 18px; color: var(--accent-color);"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- OVERVIEW TAB -->
+            <div id="overview" class="dashboard-tab-content active">
+                <div class="dashboard-header">
+                    <h2>Member <span class="text-accent">Overview</span></h2>
+                </div>
+
+                <div class="welcome-banner">
+                    <i data-lucide="dumbbell" class="welcome-banner-watermark"></i>
+                    <div class="welcome-banner-text">
+                        <span class="welcome-banner-date">Sunday, October 25, 2026</span>
+                        <h3>Welcome back, <span class="text-accent">James</span></h3>
+                        <p>3 sessions logged this week - one more hits your weekly goal. Your next class is HIIT Burn
+                            tomorrow at 6:00 PM.</p>
+                    </div>
+                    <div class="welcome-banner-actions">
+                        <a href="#book-class" class="btn btn-primary dashboard-tab-link">Book Class</a>
+                        <a href="#workout-plan" class="btn btn-outline dashboard-tab-link">View Plan</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-4" style="margin-bottom: var(--space-4);">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h4>Next Class</h4>
+                            <p>HIIT Burn (Tomorrow)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="shield-check"></i></div>
+                        <div class="stat-info">
+                            <h4>Status</h4>
+                            <p style="color: var(--success);">Active - Pro</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="clock"></i></div>
+                        <div class="stat-info">
+                            <h4>Renewal In</h4>
+                            <p>14 Days</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="activity"></i></div>
+                        <div class="stat-info">
+                            <h4>Plan Progress</h4>
+                            <p>Week 3 of 8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Recent Activity</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Oct 24, 2026</td>
+                                <td>Check-in: Free Weights</td>
+                                <td><span style="color: var(--success);">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Oct 22, 2026</td>
+                                <td>Class: Strength Conditioning</td>
+                                <td><span style="color: var(--success);">Attended</span></td>
+                            </tr>
+                            <tr>
+                                <td>Oct 20, 2026</td>
+                                <td>Check-in: Cardio Deck</td>
+                                <td><span style="color: var(--success);">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BOOK A CLASS TAB -->
+            <div id="book-class" class="dashboard-tab-content">
+                <div class="dashboard-header">
+                    <h2>Book a <span class="text-accent">Class</span></h2>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3>HIIT Burn</h3>
+                        <p>Tomorrow, 6:00 PM - 6:45 PM</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Coach: Sarah J. | 5 Spots Left</p>
+                        <button class="btn btn-outline btn-full btn-book-class">Reserve Spot</button>
+                    </div>
+                    <div class="card">
+                        <h3>Mobility & Yoga</h3>
+                        <p>Tomorrow, 7:00 PM - 8:00 PM</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Coach: Elena R. | 12 Spots Left
+                        </p>
+                        <button class="btn btn-outline btn-full btn-book-class">Reserve Spot</button>
+                    </div>
+                    <div class="card">
+                        <h3>Strength Conditioning</h3>
+                        <p>Wednesday, 5:30 PM - 6:30 PM</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Coach: Marcus V. | Full</p>
+                        <button class="btn btn-outline btn-full" disabled>Waitlist</button>
+                    </div>
+                    <div class="card">
+                        <h3>Powerlifting Fundamentals</h3>
+                        <p>Thursday, 7:00 AM - 8:15 AM</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Coach: David C. | 8 Spots Left</p>
+                        <button class="btn btn-outline btn-full btn-book-class">Reserve Spot</button>
+                    </div>
+                    <div class="card">
+                        <h3>Sunrise Spin</h3>
+                        <p>Friday, 6:00 AM - 6:45 AM</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Coach: Sarah J. | 3 Spots Left</p>
+                        <button class="btn btn-outline btn-full btn-book-class">Reserve Spot</button>
+                    </div>
+                    <div class="card">
+                        <h3>Core & Kettlebell</h3>
+                        <p>Saturday, 9:00 AM - 10:00 AM</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Coach: Marcus V. | 10 Spots Left
+                        </p>
+                        <button class="btn btn-outline btn-full btn-book-class">Reserve Spot</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATTENDANCE TAB -->
+            <div id="attendance" class="dashboard-tab-content">
+                <div class="dashboard-header">
+                    <h2>Attendance <span class="text-accent">History</span></h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Check-in Time</th>
+                                <th>Facility / Class</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Oct 24, 2026</td>
+                                <td>06:30 AM</td>
+                                <td>Free Weights Area</td>
+                            </tr>
+                            <tr>
+                                <td>Oct 22, 2026</td>
+                                <td>05:15 PM</td>
+                                <td>Strength Conditioning</td>
+                            </tr>
+                            <tr>
+                                <td>Oct 20, 2026</td>
+                                <td>06:45 AM</td>
+                                <td>Cardio Deck</td>
+                            </tr>
+                            <tr>
+                                <td>Oct 18, 2026</td>
+                                <td>06:00 PM</td>
+                                <td>HIIT Burn</td>
+                            </tr>
+                            <tr>
+                                <td>Oct 15, 2026</td>
+                                <td>07:00 AM</td>
+                                <td>Free Weights Area</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- MEMBERSHIP TAB -->
+            <div id="membership" class="dashboard-tab-content">
+                <div class="dashboard-header">
+                    <h2>Membership <span class="text-accent">Details</span></h2>
+                </div>
+                <div class="card" style="max-width: 600px;">
+                    <h3>Current Plan: <span class="text-accent">Iron Pro</span></h3>
+                    <p style="font-size: 1.5rem; margin-bottom: 8px;">$79 / month</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Renews on Nov 08, 2026</p>
+
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-bottom: 24px;">
+                        <p><strong>Payment Method:</strong> Visa ending in **** 4242</p>
+                    </div>
+
+                    <div style="display: flex; gap: 16px;">
+                        <button class="btn btn-primary">Upgrade Plan</button>
+                        <button class="btn btn-outline">Update Payment</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKOUT PLAN TAB -->
+            <div id="workout-plan" class="dashboard-tab-content">
+                <div class="dashboard-header">
+                    <h2>My <span class="text-accent">Workout Plan</span></h2>
+                    <span class="plan-badge">Assigned by: Coach Marcus</span>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 4px;">Strength Phase 1: Hypertrophy</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Focus on slow eccentrics and time
+                        under tension.</p>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Exercise</th>
+                                    <th>Sets x Reps</th>
+                                    <th>Rest</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Barbell Back Squat</td>
+                                    <td>4 x 8-10</td>
+                                    <td>90s</td>
+                                    <td>Control the descent (3s down)</td>
+                                </tr>
+                                <tr>
+                                    <td>Romanian Deadlift</td>
+                                    <td>3 x 10-12</td>
+                                    <td>90s</td>
+                                    <td>Keep lats tight</td>
+                                </tr>
+                                <tr>
+                                    <td>Bulgarian Split Squat</td>
+                                    <td>3 x 10 / leg</td>
+                                    <td>60s</td>
+                                    <td>Dumbbells</td>
+                                </tr>
+                                <tr>
+                                    <td>Leg Curl</td>
+                                    <td>3 x 15</td>
+                                    <td>60s</td>
+                                    <td>Squeeze at top</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS TAB -->
+            <div id="settings" class="dashboard-tab-content">
+                <div class="dashboard-header">
+                    <h2>Profile <span class="text-accent">Settings</span></h2>
+                </div>
+                <div class="card" style="max-width: 600px;">
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="James T.">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="james.t@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" value="(555) 987-6543">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Emergency Contact</label>
+                            <input type="text" class="form-control" value="Sarah T. - (555) 123-9999">
+                        </div>
+                        <button type="button" class="btn btn-primary" style="margin-top: 16px;">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>lucide.createIcons();</script>
+    <script src="assets/js/dashboard.js"></script>
+    <!-- Back to top. Inline SVG rather than a data-lucide tag so it renders regardless
+         of whether lucide.createIcons() has already run. -->
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </svg>
+    </button>
+
+</body>
+
+</html>
