@@ -177,9 +177,14 @@
             <a href="dashboard.html" class="nav-link">Dashboard</a>
             <hr style="border-color: var(--border-color); margin: var(--space-2) 0;">
             <a href="login.html" class="btn btn-primary">Login</a>
-            <div style="display:flex; gap:16px; margin-top: 16px;">
-                <button class="btn btn-outline theme-toggle" style="flex:1">Theme</button>
-                <button class="btn btn-outline rtl-toggle" style="flex:1">RTL</button>
+            <div class="drawer-toggles">
+                <button class="btn btn-outline theme-toggle" aria-label="Toggle Dark / Light Theme"
+                    title="Toggle Theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="btn btn-outline rtl-toggle" aria-label="Toggle RTL / LTR" title="Toggle RTL / LTR">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
             </div>
         </div>
     </div>
