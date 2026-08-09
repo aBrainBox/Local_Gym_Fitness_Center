@@ -262,6 +262,36 @@
             text-align: center;
         }
 
+        /* The global h3 clamp tops out at 2.5rem, which is far wider than a program
+           column - "Strength & Conditioning" wrapped to two lines while its neighbours
+           stayed on one, pushing its description and button out of line with the row.
+           A card-scale size plus a reserved two-line box keeps every heading block the
+           same height, so the body copy starts on the same baseline in all three cards. */
+        .programs-grid .card h3 {
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+            min-height: 2.4em;
+            /* 2 lines at the inherited line-height of 1.2 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-wrap: balance;
+        }
+
+        /* Hold the description to a comfortable measure and centre it under the heading,
+           so the ragged edges read as one block instead of three different widths. */
+        .programs-grid .card p {
+            max-width: 32ch;
+            margin-inline: auto;
+            text-wrap: pretty;
+        }
+
+        /* Single column: nothing wraps, so the reserved second line is just dead space. */
+        @media (max-width: 639.98px) {
+            .programs-grid .card h3 {
+                min-height: 0;
+            }
+        }
+
         /* Trainer Cards */
         .trainers-grid .card {
             text-align: center;
@@ -312,9 +342,27 @@
             color: var(--text-muted);
         }
 
+        /* The tagline is one line in two cards and two in "Iron Pro", which started that
+           card's feature list a line below its neighbours. Reserving two lines keeps all
+           three lists on the same baseline; the measure keeps the text off the card edges. */
+        .pricing-card > p {
+            min-height: 3.2em;
+            /* 2 lines at the body line-height of 1.6 */
+            max-width: 30ch;
+            margin-inline: auto;
+            text-wrap: pretty;
+        }
+
+        /* The list items must stay left-aligned so the icons and labels form clean
+           columns - but a full-width ul then hugs the left edge of a centred card. Sizing
+           the ul to its longest item and centring that block gives both: the list reads as
+           centred in the card, with the ticks lined up under each other inside it. */
         .pricing-features {
             margin: var(--space-4) 0;
             text-align: left;
+            width: fit-content;
+            max-width: 100%;
+            align-self: center;
         }
 
         .pricing-features li {
@@ -322,6 +370,14 @@
             display: flex;
             align-items: center;
             gap: 8px;
+        }
+
+        /* Lucide swaps each <i> for an SVG at its own default size; pinning one size stops
+           a wider icon from nudging its label out of the column. */
+        .pricing-features li svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
         /* Testimonials.

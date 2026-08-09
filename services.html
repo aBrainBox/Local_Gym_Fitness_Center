@@ -60,6 +60,33 @@
             gap: 4px;
         }
 
+        /* The global h3 clamp tops out at 2.5rem, which is wider than a class column, so
+           "Strength Conditioning" broke onto a second line while "HIIT Burn" beside it
+           stayed on one - dropping its description out of line with the rest of the row.
+           A card-scale size plus a reserved two-line box keeps the heading block the same
+           height everywhere; sitting the text at the bottom of that box means the heading
+           and the description under it share a baseline across the whole row. */
+        .class-card h3 {
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+            min-height: 2.4em;
+            /* 2 lines at the inherited line-height of 1.2 */
+            display: flex;
+            align-items: flex-end;
+            text-wrap: balance;
+        }
+
+        /* Avoid a single trailing word on its own line in the descriptions. */
+        .class-card p {
+            text-wrap: pretty;
+        }
+
+        /* Single column: nothing wraps, so the reserved second line is just dead space. */
+        @media (max-width: 639.98px) {
+            .class-card h3 {
+                min-height: 0;
+            }
+        }
+
         /* Enquiry Section Styles */
         .enquiry-section {
             background-color: var(--bg-surface);

@@ -97,9 +97,25 @@
             color: var(--text-muted);
         }
 
+        /* Taglines run to one or two lines depending on the tier; reserving two keeps all
+           three feature lists starting on the same baseline. Matches the index cards. */
+        .pricing-card > p {
+            min-height: 3.2em;
+            /* 2 lines at the body line-height of 1.6 */
+            max-width: 30ch;
+            margin-inline: auto;
+            text-wrap: pretty;
+        }
+
+        /* Items stay left-aligned so the icons and labels form clean columns, but the ul is
+           sized to its longest item and centred, so the list sits centred in the card
+           rather than hugging its left edge. Matches the index cards. */
         .pricing-features {
             margin: var(--space-4) 0;
             text-align: left;
+            width: fit-content;
+            max-width: 100%;
+            align-self: center;
         }
 
         .pricing-features li {
@@ -107,6 +123,14 @@
             display: flex;
             align-items: center;
             gap: 8px;
+        }
+
+        /* Lucide swaps each <i> for an SVG at its own default size; pinning one size stops
+           a wider icon from nudging its label out of the column. */
+        .pricing-features li svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -289,22 +313,28 @@
     <!-- Membership Section -->
     <section id="membership" class="section" style="background-color: var(--bg-surface-alt);">
         <div class="container">
+            <!-- Same three tiers and prices as the home page - they have to match - but the
+                 copy here answers the question this page raises: how much of the coaching
+                 team above does each tier actually get you. -->
             <div class="section-header">
-                <span class="section-subtitle">Commit Today</span>
+                <span class="section-subtitle">Train With The Team</span>
                 <h2>Membership Plans</h2>
+                <p style="color: var(--text-secondary); max-width: 620px; margin: 0 auto;">
+                    Every tier includes 24/7 floor access. What changes is how much coach time comes with it.
+                </p>
             </div>
 
             <div class="grid grid-3 grid-3-fixed">
                 <div class="pricing-card">
                     <h3>Iron Basic</h3>
                     <div class="price">$49<span>/mo</span></div>
-                    <p style="color: var(--text-secondary);">Full access to gym floor and free weights.</p>
+                    <p style="color: var(--text-secondary);">Train your own way, with the floor team on hand.</p>
                     <ul class="pricing-features">
-                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
-                        <li><i data-lucide="check" class="text-accent"></i> Free Weights Area</li>
-                        <li><i data-lucide="check" class="text-accent"></i> Cardio Deck</li>
-                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Group Classes</li>
-                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Guest Pass</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Coach-led onboarding session</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Floor support in staffed hours</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Technique checks on request</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No group classes</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No written programming</li>
                     </ul>
                     <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
                 </div>
@@ -313,13 +343,13 @@
                     <div class="pricing-badge">Most Popular</div>
                     <h3>Iron Pro</h3>
                     <div class="price">$79<span>/mo</span></div>
-                    <p style="color: var(--text-secondary);">The perfect balance of training and classes.</p>
+                    <p style="color: var(--text-secondary);">Coach-written programming and your pick of classes.</p>
                     <ul class="pricing-features">
-                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
-                        <li><i data-lucide="check" class="text-accent"></i> All Gym Facilities</li>
-                        <li><i data-lucide="check" class="text-accent"></i> 5 Group Classes/mo</li>
-                        <li><i data-lucide="check" class="text-accent"></i> 1 Guest Pass/mo</li>
-                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No Personal Training</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Everything in Iron Basic</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 5 coach-led classes/mo</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Monthly programming review</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Quarterly progress assessment</li>
+                        <li><i data-lucide="x" style="color: var(--text-muted);"></i> No personal training</li>
                     </ul>
                     <a href="register.html" class="btn btn-primary btn-full" style="margin-top: auto;">Join Now</a>
                 </div>
@@ -327,13 +357,13 @@
                 <div class="pricing-card">
                     <h3>Iron Elite</h3>
                     <div class="price">$129<span>/mo</span></div>
-                    <p style="color: var(--text-secondary);">Unlimited everything plus premium perks.</p>
+                    <p style="color: var(--text-secondary);">A named coach from the team above, in your corner.</p>
                     <ul class="pricing-features">
-                        <li><i data-lucide="check" class="text-accent"></i> 24/7 Access</li>
-                        <li><i data-lucide="check" class="text-accent"></i> All Gym Facilities</li>
-                        <li><i data-lucide="check" class="text-accent"></i> Unlimited Classes</li>
-                        <li><i data-lucide="check" class="text-accent"></i> Unlimited Guest Passes</li>
-                        <li><i data-lucide="check" class="text-accent"></i> 1 PT Session/mo</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Everything in Iron Pro</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Your own dedicated coach</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Unlimited coach-led classes</li>
+                        <li><i data-lucide="check" class="text-accent"></i> 1 PT session/mo</li>
+                        <li><i data-lucide="check" class="text-accent"></i> Priority booking on peak slots</li>
                     </ul>
                     <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
                 </div>

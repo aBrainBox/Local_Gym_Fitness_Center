@@ -333,6 +333,28 @@
             margin-top: auto;
         }
 
+        /* That pins the CTA, but the lines between it and the title still drifted: the
+           global h3 clamp tops out at 2.5rem, too wide for a card column, so "Strength
+           Conditioning" and "Powerlifting Fundamentals" took two lines while "HIIT Burn"
+           took one. A card-scale size plus a reserved two-line box keeps the title block
+           uniform, and sitting the text at the bottom of that box puts every schedule and
+           coach line on the same baseline across the row. */
+        #book-class .card h3 {
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+            min-height: 2.4em;
+            /* 2 lines at the inherited line-height of 1.2 */
+            display: flex;
+            align-items: flex-end;
+            text-wrap: balance;
+        }
+
+        /* Single column: nothing wraps, so the reserved second line is just dead space. */
+        @media (max-width: 639.98px) {
+            #book-class .card h3 {
+                min-height: 0;
+            }
+        }
+
         /* Book a Class: lift the class card's CTA with the card itself */
         .card:hover .btn-book-class {
             background-color: var(--accent-color);

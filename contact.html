@@ -392,9 +392,11 @@
                             placeholder="How can we help you?"></textarea>
                     </div>
 
-                    <div style="text-align: center; margin-top: var(--space-4);">
-                        <button type="submit" id="contactSubmitBtn" class="btn btn-primary"
-                            style="min-width: 220px;">Send Message</button>
+                    <!-- Full width, so the submit lines up with the Message field above it
+                         instead of floating as a narrower centred block. -->
+                    <div style="margin-top: var(--space-4);">
+                        <button type="submit" id="contactSubmitBtn"
+                            class="btn btn-primary btn-full">Send Message</button>
                     </div>
                 </form>
 

@@ -55,6 +55,40 @@
             font-weight: 500;
         }
 
+        /* The global h3 clamp tops out at 2.5rem, which is wider than a blog column, so
+           these titles ran to a different number of lines in every card and pushed each
+           excerpt to its own height. A card-scale size plus a reserved box the height of
+           the longest title keeps the heading block uniform; sitting the text at the
+           bottom of that box means the title and the excerpt under it share a baseline
+           across the row, and the slack collects under the small meta line instead. */
+        .blog-card h3 {
+            font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+            min-height: 2.4em;
+            /* 2 lines at the inherited line-height of 1.2 */
+            display: flex;
+            align-items: flex-end;
+            text-wrap: balance;
+        }
+
+        /* 3-up columns are narrow enough that the longest titles need a third line. */
+        @media (min-width: 1024px) {
+            .blog-card h3 {
+                min-height: 3.6em;
+            }
+        }
+
+        /* Single column: nothing wraps, so the reserved lines are just dead space. */
+        @media (max-width: 639.98px) {
+            .blog-card h3 {
+                min-height: 0;
+            }
+        }
+
+        /* Avoid a single trailing word on its own line in the excerpts. */
+        .blog-card p {
+            text-wrap: pretty;
+        }
+
         /* Read More */
         .blog-readmore {
             /* .blog-content is a flex column, so without this the link stretches
