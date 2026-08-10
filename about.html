@@ -33,6 +33,21 @@
             margin-bottom: var(--space-4);
         }
 
+        /* Left to wrap on its own the title broke as "FROM A GARAGE TO AN / EMPIRE",
+           leaving one word stranded, and the break point moved with the viewport. Each
+           half is its own block, so it reads as two balanced lines at every width. */
+        .story-title span {
+            display: block;
+        }
+
+        /* On the narrowest phones the min of the h2 clamp (2rem) would push "FROM A GARAGE"
+           into wrapping again, which would make it three lines. A notch smaller holds two. */
+        @media (max-width: 380px) {
+            .story-title {
+                font-size: 1.75rem;
+            }
+        }
+
         .story-para {
             color: var(--text-secondary);
             margin-bottom: var(--space-3);
@@ -164,9 +179,30 @@
             border-color: var(--accent-color);
         }
 
+        /* Three of the four headings wrap to two lines while "24/7 Access" fits on one,
+           which started that card's body copy a line above the rest of the row. Reserving
+           two lines makes every heading block the same height, so the descriptions all
+           begin on the same baseline and the headings sit level with each other. */
         .value-card h3 {
             font-size: 1.35rem;
             margin-bottom: 0;
+            min-height: 2.4em;
+            /* 2 lines at the heading line-height of 1.2 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-wrap: balance;
+        }
+
+        /* Single column: nothing wraps, so the reserved second line is just dead space. */
+        @media (max-width: 639.98px) {
+            .value-card h3 {
+                min-height: 0;
+            }
+        }
+
+        .value-card p {
+            text-wrap: pretty;
         }
 
         .timeline-container {
@@ -434,7 +470,7 @@
         <div class="container story-section">
             <div class="story-text">
                 <span class="section-subtitle">The Beginning</span>
-                <h2 class="story-title">From a Garage to an Empire</h2>
+                <h2 class="story-title"><span>From a Garage</span><span>to an Empire</span></h2>
                 <p class="story-para">
                     IronCore started in 2018 with a single power rack, a set of dumbbells, and a relentless drive to
                     create a training environment devoid of distractions.
