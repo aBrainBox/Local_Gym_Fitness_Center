@@ -44,6 +44,7 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            text-align: center;
         }
 
         .class-meta {
@@ -52,6 +53,8 @@
             color: var(--text-muted);
             font-size: 0.9rem;
             margin-bottom: var(--space-2);
+            /* The row is its own flex line, so text-align can't reach it */
+            justify-content: center;
         }
 
         .class-meta span {
@@ -72,12 +75,16 @@
             /* 2 lines at the inherited line-height of 1.2 */
             display: flex;
             align-items: flex-end;
+            justify-content: center;
             text-wrap: balance;
         }
 
-        /* Avoid a single trailing word on its own line in the descriptions. */
+        /* Avoid a single trailing word on its own line in the descriptions, and hold them
+           to a measure so the centred copy reads as a column, not edge-to-edge text. */
         .class-card p {
             text-wrap: pretty;
+            max-width: 34ch;
+            margin-inline: auto;
         }
 
         /* Single column: nothing wraps, so the reserved second line is just dead space. */
@@ -298,7 +305,7 @@
                             Improve flexibility, core strength, and recovery with our structured mobility flows.
                         </p>
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3);">
                             <span style="font-weight: 500;">Coach: Elena R.</span>
                             <span style="color: var(--accent-color); font-weight: 600;">Mon, Wed, Fri</span>
                         </div>
@@ -319,7 +326,7 @@
                             High-intensity interval training designed to burn fat and build endurance fast.
                         </p>
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3);">
                             <span style="font-weight: 500;">Coach: Sarah J.</span>
                             <span style="color: var(--accent-color); font-weight: 600;">Tue, Thu, Sat</span>
                         </div>
@@ -340,7 +347,7 @@
                             Focus on compound lifts and raw power to build functional muscle mass.
                         </p>
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3);">
                             <span style="font-weight: 500;">Coach: Marcus V.</span>
                             <span style="color: var(--accent-color); font-weight: 600;">Mon, Wed, Fri</span>
                         </div>
@@ -361,7 +368,7 @@
                             Master the snatch, clean & jerk, and triple extension under IPF-certified technical coaches.
                         </p>
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3);">
                             <span style="font-weight: 500;">Coach: Dave K.</span>
                             <span style="color: var(--accent-color); font-weight: 600;">Tue, Thu, Sun</span>
                         </div>
@@ -383,7 +390,7 @@
                             conditioning.
                         </p>
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3);">
                             <span style="font-weight: 500;">Coach: Jax T.</span>
                             <span style="color: var(--accent-color); font-weight: 600;">Mon, Thu, Sat</span>
                         </div>
@@ -405,7 +412,7 @@
                             pacing.
                         </p>
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                            style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3);">
                             <span style="font-weight: 500;">Coach: Chloe S.</span>
                             <span style="color: var(--accent-color); font-weight: 600;">Wed, Fri, Sun</span>
                         </div>

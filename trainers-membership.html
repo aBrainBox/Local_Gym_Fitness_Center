@@ -42,6 +42,11 @@
 
         .trainer-info {
             padding: var(--space-3);
+            text-align: center;
+        }
+
+        .trainer-info p {
+            text-wrap: pretty;
         }
 
         /* Two-word names wrap, "David Cole" doesn't - so the role and bio lines started
@@ -53,7 +58,10 @@
             /* 2 lines at the global h3 line-height of 1.2 */
             display: flex;
             align-items: flex-end;
+            /* Flex box, so text-align can't centre it - do it on the main axis */
+            justify-content: center;
             margin-bottom: 4px;
+            text-wrap: balance;
         }
 
         /* Re-use pricing cards from index */

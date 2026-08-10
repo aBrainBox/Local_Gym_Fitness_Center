@@ -135,6 +135,25 @@
             font-weight: 500;
         }
 
+        /* Specialized Programs.
+           The caption sits over a photo rather than in a panel, so centring it reads as
+           deliberate framing; balanced wrapping keeps the two-line titles from leaving a
+           lone word, and the measure stops the copy running the full tile width. */
+        .program-tiles .card {
+            text-align: center;
+        }
+
+        .program-tiles h3 {
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+            text-wrap: balance;
+        }
+
+        .program-tiles p {
+            max-width: 34ch;
+            margin-inline: auto;
+            text-wrap: pretty;
+        }
+
         /* Equipment Gallery */
         .equipment-grid {
             display: grid;
@@ -506,7 +525,7 @@
                 <a href="services.html" class="btn btn-outline">View All Classes</a>
             </div>
 
-            <div class="grid grid-3 grid-3-fixed animate-on-scroll">
+            <div class="grid grid-3 grid-3-fixed program-tiles animate-on-scroll">
                 <!-- Program 1 -->
                 <div class="card"
                     style="background: url('assets/images/program-powerlifting.jpg') center/cover; position: relative; min-height: 400px; justify-content: flex-end; padding: var(--space-4); overflow: hidden; border: none;">
