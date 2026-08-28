@@ -47,6 +47,34 @@
             margin-top: 8px;
             display: block;
         }
+
+        /* Notify form. The button label must never be squeezed narrower than its text, so
+           the input takes the flex space and the row wraps to two lines when 360px can't
+           hold both side by side. */
+        .notify-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .notify-form .form-control {
+            flex: 1 1 200px;
+            min-width: 0;
+            margin-bottom: 0;
+        }
+
+        .notify-form .btn {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 400px) {
+            .notify-form .btn {
+                flex: 1 1 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -68,8 +96,8 @@
                 <div class="countdown-item"><span>30</span><label>Seconds</label></div>
             </div>
             
-            <form class="form-group" style="display: flex; gap: 8px; max-width: 400px; margin: 0 auto;" onsubmit="event.preventDefault(); alert('Subscribed!');">
-                <input type="email" class="form-control" required placeholder="Enter your email" style="margin-bottom: 0;">
+            <form class="form-group notify-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                <input type="email" class="form-control" required placeholder="Enter your email">
                 <button type="submit" class="btn btn-primary">Notify Me</button>
             </form>
             

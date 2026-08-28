@@ -127,6 +127,15 @@
             left: 10px;
         }
 
+        /* The offset frame sits 20px past the photo's right edge. There's room for that
+           inside the gutters on a phone, but not on the narrowest handsets, where it was
+           pushing the page sideways - drop the decoration there. */
+        @media (max-width: 400px) {
+            .story-image::after {
+                display: none;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             .story-image:hover img,

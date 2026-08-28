@@ -37,6 +37,9 @@
             background-color: var(--bg-surface);
             position: relative;
             text-align: center;
+            /* Clips the oversized rotated "IRON" watermark below - unclipped it pushed the
+               document past the viewport and gave every narrow screen a sideways scroll. */
+            overflow: hidden;
         }
 
         .hero-copy {

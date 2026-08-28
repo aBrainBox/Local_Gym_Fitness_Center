@@ -205,8 +205,11 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             font-size: 0.95rem;
-            background-color: var(--bg-surface-alt);
+            /* Same ground as the body rows - the header is set apart by its type and a
+               heavier rule, not by a tinted band. */
+            background-color: transparent;
             color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
         }
 
         .timetable tbody tr {
