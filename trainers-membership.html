@@ -140,6 +140,155 @@
             height: 18px;
             flex-shrink: 0;
         }
+
+        /* Coaching Process
+           Numbered steps; the number is a background glyph so it reads as a marker rather
+           than as content competing with the step title. */
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+
+        /* Tablet: 2 across, with the odd third card centred across both tracks at a single
+           column's width rather than left-hanging under card 01. */
+        @media (min-width: 640px) and (max-width: 1023.98px) {
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-step:last-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: calc(50% - (var(--space-4) / 2));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .process-step {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: var(--space-4);
+            transition: var(--transition);
+        }
+
+        .process-step:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .process-number {
+            position: absolute;
+            top: -12px;
+            inset-inline-end: 8px;
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            line-height: 1;
+            color: var(--accent-color);
+            opacity: 0.14;
+            pointer-events: none;
+        }
+
+        .process-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            background-color: var(--bg-surface-alt);
+            color: var(--accent-color);
+            margin-bottom: var(--space-3);
+        }
+
+        .process-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            text-wrap: pretty;
+            margin: 0;
+        }
+
+        /* FAQ - native <details>, so it works with no JS and stays keyboard accessible. */
+        .faq-list {
+            max-width: 780px;
+            margin-inline: auto;
+        }
+
+        .faq-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-3);
+        }
+
+        .faq-item[open] {
+            border-color: var(--accent-color);
+        }
+
+        .faq-item summary {
+            cursor: pointer;
+            list-style: none;
+            padding: var(--space-3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .faq-chevron {
+            flex-shrink: 0;
+            color: var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item[open] .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 var(--space-3) var(--space-3);
+            color: var(--text-secondary);
+            text-wrap: pretty;
+            margin: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .process-step:hover {
+                transform: none;
+            }
+
+            /* The chevron still flips - it's the open/closed indicator - just instantly. */
+            .faq-chevron {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
@@ -318,8 +467,48 @@
             </div>
         </div>
     </section>
+    <!-- Coaching Process Section -->
+    <section id="coaching-process" class="section" style="background-color: var(--bg-surface-alt);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">How We Work</span>
+                <h2>Your First <span class="text-accent">Four Weeks</span></h2>
+                <p style="color: var(--text-secondary); max-width: 620px; margin: 0 auto;">
+                    Every member starts the same way, whether you're lifting for the first time or chasing a
+                    competition total.
+                </p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <span class="process-number" aria-hidden="true">01</span>
+                    <div class="process-icon"><i data-lucide="clipboard-list"></i></div>
+                    <h3>Consult &amp; Screen</h3>
+                    <p>A 30-minute sit-down to map your history, schedule, and target, plus a check of your squat,
+                        hinge, press, and pull patterns.</p>
+                </div>
+
+                <div class="process-step">
+                    <span class="process-number" aria-hidden="true">02</span>
+                    <div class="process-icon"><i data-lucide="dumbbell"></i></div>
+                    <h3>Programme Build</h3>
+                    <p>Your coach writes a block with set loads and progressions, and pairs it with the classes that fit
+                        your week.</p>
+                </div>
+
+                <div class="process-step">
+                    <span class="process-number" aria-hidden="true">03</span>
+                    <div class="process-icon"><i data-lucide="trending-up"></i></div>
+                    <h3>Review &amp; Progress</h3>
+                    <p>Numbers are re-tested at the end of the block, and the next one is adjusted from what the logbook
+                        shows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Membership Section -->
-    <section id="membership" class="section" style="background-color: var(--bg-surface-alt);">
+    <section id="membership" class="section">
         <div class="container">
             <!-- Same three tiers and prices as the home page - they have to match - but the
                  copy here answers the question this page raises: how much of the coaching
@@ -377,6 +566,77 @@
                     </ul>
                     <a href="register.html" class="btn btn-outline btn-full" style="margin-top: auto;">Join Now</a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership FAQ Section -->
+    <section id="faq" class="section" style="background-color: var(--bg-surface-alt);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Before You Join</span>
+                <h2>Membership <span class="text-accent">Questions</span></h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    The things people ask at the front desk, answered up front.
+                </p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>
+                        Is there a contract or lock-in period?
+                        <i data-lucide="chevron-down" class="faq-chevron"></i>
+                    </summary>
+                    <p class="faq-answer">
+                        No. Every tier is month to month and can be cancelled from your dashboard with 14 days' notice.
+                        Annual pre-pay is available if you'd rather save 15%.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Can I switch or pause my plan?
+                        <i data-lucide="chevron-down" class="faq-chevron"></i>
+                    </summary>
+                    <p class="faq-answer">
+                        Yes. Upgrades take effect immediately and are pro-rated; downgrades start at your next billing
+                        date. Members can also freeze a membership for up to three months a year for travel or injury.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Do I need experience to train with a coach?
+                        <i data-lucide="chevron-down" class="faq-chevron"></i>
+                    </summary>
+                    <p class="faq-answer">
+                        None at all. Roughly half our members start with no barbell background - that's exactly what the
+                        movement screening and first training block are for.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        How do personal training sessions work?
+                        <i data-lucide="chevron-down" class="faq-chevron"></i>
+                    </summary>
+                    <p class="faq-answer">
+                        Iron Elite includes one session a month with your named coach. Extra sessions can be booked
+                        individually or in packs of five, and any coach on the team above can be requested by name.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        Can I try the gym before I commit?
+                        <i data-lucide="chevron-down" class="faq-chevron"></i>
+                    </summary>
+                    <p class="faq-answer">
+                        Your first week is free, classes included. Book a tour through the
+                        <a href="contact.html" class="text-accent">contact page</a> and a coach will walk you through
+                        the floor.
+                    </p>
+                </details>
             </div>
         </div>
     </section>

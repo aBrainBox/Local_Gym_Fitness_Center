@@ -157,6 +157,192 @@
                 padding: var(--space-4);
             }
         }
+
+        /* Screen-reader-only text (the table caption) - no such utility in style.css yet. */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Weekly Timetable
+           The table is wider than a phone, so the wrapper scrolls on its own rather than
+           letting the page scroll sideways. */
+        .timetable-scroll {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: var(--bg-surface);
+        }
+
+        .timetable {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+            text-align: start;
+        }
+
+        .timetable th,
+        .timetable td {
+            padding: var(--space-3);
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .timetable tbody tr:last-child th,
+        .timetable tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .timetable thead th {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+        }
+
+        .timetable tbody tr {
+            transition: var(--transition);
+        }
+
+        .timetable tbody tr:hover {
+            background-color: var(--bg-surface-alt);
+        }
+
+        .timetable-time {
+            font-family: var(--font-heading);
+            color: var(--accent-color);
+            white-space: nowrap;
+        }
+
+        .timetable-class {
+            font-weight: 600;
+        }
+
+        .timetable-coach {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        /* Level pills - muted by default, accent for the hardest tier so the row scans. */
+        .timetable-level {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .timetable-level--advanced {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Phones (<=639px): a 720px-wide table in a scroller means two visible columns and
+           a lot of sideways dragging. Break each row out into its own stacked card instead -
+           time and class as the card head, the remaining cells as labelled rows. */
+        @media (max-width: 639.98px) {
+            .timetable-scroll {
+                overflow-x: visible;
+                border: 0;
+                background: none;
+                border-radius: 0;
+            }
+
+            .timetable {
+                min-width: 0;
+                display: block;
+            }
+
+            .timetable thead {
+                /* Header text is carried by each cell's data-label instead */
+                display: none;
+            }
+
+            .timetable tbody,
+            .timetable tr,
+            .timetable td {
+                display: block;
+                width: 100%;
+            }
+
+            .timetable tr {
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius);
+                padding: var(--space-3);
+                margin-bottom: var(--space-3);
+            }
+
+            .timetable tr:last-child {
+                margin-bottom: 0;
+            }
+
+            .timetable td {
+                padding: 0;
+                border-bottom: 0;
+            }
+
+            /* Card head: time above the class name, both full width, no label. */
+            .timetable td.timetable-time {
+                font-size: 1rem;
+                margin-bottom: 2px;
+            }
+
+            .timetable td.timetable-class {
+                font-size: 1.15rem;
+                font-family: var(--font-heading);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                padding-bottom: var(--space-2);
+                margin-bottom: var(--space-2);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            /* Remaining cells: label left, value right, on one line each. */
+            .timetable td[data-label="Days"],
+            .timetable td[data-label="Coach"],
+            .timetable td[data-label="Level"] {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-3);
+                padding: 4px 0;
+            }
+
+            .timetable td[data-label="Days"]::before,
+            .timetable td[data-label="Coach"]::before,
+            .timetable td[data-label="Level"]::before {
+                content: attr(data-label);
+                color: var(--text-muted);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                flex-shrink: 0;
+            }
+
+            /* No hover state on touch - the card border already separates the rows. */
+            .timetable tbody tr:hover {
+                background-color: var(--bg-surface);
+            }
+        }
+
+        .timetable-note {
+            margin-top: var(--space-3);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-align: center;
+        }
     </style>
 </head>
 
@@ -420,6 +606,84 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Weekly Timetable Section -->
+    <section class="section" id="timetable" style="background-color: var(--bg-surface-alt);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Plan Your Week</span>
+                <h2>Class <span class="text-accent">Timetable</span></h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    Every session on the floor, with the coach leading it. Slots are held for members up to 12 hours
+                    before start.
+                </p>
+            </div>
+
+            <div class="timetable-scroll">
+                <table class="timetable">
+                    <caption class="sr-only">Weekly class timetable by day, time, class and coach</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Time</th>
+                            <th scope="col">Class</th>
+                            <th scope="col">Days</th>
+                            <th scope="col">Coach</th>
+                            <th scope="col">Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="timetable-time" data-label="Time">06:00 - 07:00</td>
+                            <td class="timetable-class" data-label="Class">Strength Conditioning</td>
+                            <td data-label="Days">Mon, Wed, Fri</td>
+                            <td class="timetable-coach" data-label="Coach">Marcus Vance</td>
+                            <td data-label="Level"><span class="timetable-level">Intermediate</span></td>
+                        </tr>
+                        <tr>
+                            <td class="timetable-time" data-label="Time">07:15 - 08:00</td>
+                            <td class="timetable-class" data-label="Class">HIIT Burn</td>
+                            <td data-label="Days">Tue, Thu, Sat</td>
+                            <td class="timetable-coach" data-label="Coach">Sarah Jenkins</td>
+                            <td data-label="Level"><span class="timetable-level timetable-level--advanced">Advanced</span></td>
+                        </tr>
+                        <tr>
+                            <td class="timetable-time" data-label="Time">12:00 - 13:00</td>
+                            <td class="timetable-class" data-label="Class">Mobility &amp; Yoga</td>
+                            <td data-label="Days">Mon, Wed, Fri</td>
+                            <td class="timetable-coach" data-label="Coach">Elena Rostova</td>
+                            <td data-label="Level"><span class="timetable-level">All Levels</span></td>
+                        </tr>
+                        <tr>
+                            <td class="timetable-time" data-label="Time">17:30 - 18:45</td>
+                            <td class="timetable-class" data-label="Class">Powerlifting Technique</td>
+                            <td data-label="Days">Tue, Thu</td>
+                            <td class="timetable-coach" data-label="Coach">David Colone</td>
+                            <td data-label="Level"><span class="timetable-level timetable-level--advanced">Advanced</span></td>
+                        </tr>
+                        <tr>
+                            <td class="timetable-time" data-label="Time">19:00 - 20:00</td>
+                            <td class="timetable-class" data-label="Class">Functional Circuit</td>
+                            <td data-label="Days">Mon - Fri</td>
+                            <td class="timetable-coach" data-label="Coach">Sarah Jenkins</td>
+                            <td data-label="Level"><span class="timetable-level">Intermediate</span></td>
+                        </tr>
+                        <tr>
+                            <td class="timetable-time" data-label="Time">09:00 - 10:00</td>
+                            <td class="timetable-class" data-label="Class">Open Gym Coaching</td>
+                            <td data-label="Days">Sat, Sun</td>
+                            <td class="timetable-coach" data-label="Coach">Rotating team</td>
+                            <td data-label="Level"><span class="timetable-level">All Levels</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="timetable-note">
+                Times shown in local time. Need a slot that isn't listed?
+                <a href="#class-enquiry" class="text-accent">Send us an enquiry</a>.
+            </p>
         </div>
     </section>
 

@@ -155,11 +155,34 @@
         }
 
         /* Equipment Gallery */
+        /* Explicit column counts rather than auto-fit: the tall tile spans two rows, so
+           an auto-fit track count left the short tiles beside it top-aligned with a dead
+           row underneath. Each breakpoint now states a layout where every row is filled. */
         .equipment-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: 1fr;
             gap: var(--space-4);
-            grid-auto-rows: 250px;
+            grid-auto-rows: clamp(180px, 42vw, 240px);
+        }
+
+        @media (min-width: 640px) {
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: clamp(190px, 24vw, 240px);
+            }
+        }
+
+        /* Desktop mosaic: three equal columns, each top tile two rows tall so their
+           bottom edges line up with the tall centre tile, then the wide tile beneath. */
+        @media (min-width: 1024px) {
+            .equipment-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: clamp(150px, 11vw, 195px);
+            }
+
+            .equipment-tile {
+                grid-row: span 2;
+            }
         }
 
         .equipment-tile {
@@ -176,7 +199,7 @@
 
         .equipment-tile--wide {
             grid-column: 1 / -1;
-            min-height: 250px;
+            min-height: 220px;
         }
 
         /* The photo lives on a pseudo-element so it can scale inside the tile without
